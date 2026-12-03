@@ -15,6 +15,18 @@ authors: Gandalf the Grey, Frodo Baggins
 # which embeds the parameter in a hierarchy.
 
 #####################
+## Generative AI   ##
+#####################
+# Say whether and how you used generative AI tools.
+# Write `ai-statement: false` if you used none,
+# or give your own text with `ai-statement: "..."`.
+# Make sure the statement agrees with the current Institute regulations.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  tools: [Tool name (Provider)]
+  uses: [describe each use]
+
+#####################
 ## Bibliography    ##
 #####################
 bibliography: [references.bib, packages.bib]

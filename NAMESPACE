@@ -2,6 +2,8 @@
 
 S3method(print,palette)
 export(advdate)
+export(ai_statement)
+export(ai_statement_filter)
 export(bookdown_profile)
 export(chapter_pdf)
 export(count_words)

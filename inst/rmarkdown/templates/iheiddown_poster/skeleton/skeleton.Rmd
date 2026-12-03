@@ -14,6 +14,11 @@ affiliation:
 column_numbers: 3
 logoright_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
 logoleft_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
+# Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
+# Write `ai-statement: false` if you used none.
+ai-statement:
+  tools: [Tool name (Provider)]
+  uses: [describe each use]
 output: 
   iheiddown::iheiddown_poster:
     self_contained: false

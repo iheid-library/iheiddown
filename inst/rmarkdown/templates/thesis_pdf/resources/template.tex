@@ -477,6 +477,15 @@ $if(acknowledgements)$
 \end{acknowledgements}
 $endif$
 
+%%%%% USE OF GENERATIVE AI -- Set ai-statement in the YAML header.
+% The ai-statement.lua filter makes ai-statement-title and ai-statement-text.
+$if(ai-statement-text)$
+\begin{alwayssingle}\chapter*{$ai-statement-title$}
+\thispagestyle{empty}
+$ai-statement-text$
+\end{alwayssingle}
+$endif$
+
 %%%%% MINI TABLES
 % This lays the groundwork for per-chapter, mini tables of contents.  Comment the following line
 % (and remove \minitoc from the chapter files) if you don't want this.  Un-comment either of the

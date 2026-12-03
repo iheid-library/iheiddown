@@ -71,6 +71,18 @@ bibimport: |
   import it into your software of choice!
 
 #####################
+## Generative AI   ##
+#####################
+# State whether and how students may use generative AI tools in this course.
+# Make sure the policy agrees with the current Institute regulations.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  title: Use of generative AI in this course
+  text: |
+    State here whether and how students may use generative AI tools
+    in this course, and how they must declare any use in their work.
+
+#####################
 ## Bibliography    ##
 #####################
 bibliography: references.bib

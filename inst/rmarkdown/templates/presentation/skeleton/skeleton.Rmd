@@ -4,6 +4,12 @@ subtitle: "Subtitle"
 author: "<large>Author Name</large>"
 # institute: "<small>Geneva Graduate Institute</small>" # uncomment to include
 # date: "`r format(Sys.Date(), '%A, %e %B, %Y')`" # uncomment to include
+# Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
+# Write `ai-statement: false` if you used none.
+# The statement appears on the second-last slide.
+ai-statement:
+  tools: [Tool name (Provider)]
+  uses: [describe each use]
 output:
   xaringan::moon_reader:
     css: 
@@ -325,6 +331,12 @@ class: inverse iheid-red center middle with-logo logo-iheid_BW
 
 Made with `{iheiddown}`, the R-package for IHEID publications
 `r Cite(myBib, "iheiddown")`.
+
+---
+
+# Use of generative AI
+
+`r iheiddown::ai_statement()`
 
 ---
 

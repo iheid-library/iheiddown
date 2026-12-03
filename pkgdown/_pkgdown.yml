@@ -80,6 +80,7 @@ reference:
   - title: "Utility functions"
     contents:
       - advdate
+      - ai_statement
       - count_words
       - bookdown_profile
       - bibstats

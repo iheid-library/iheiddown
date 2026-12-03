@@ -74,5 +74,5 @@ iheiddown_betterport <- function(...,
 # Helper function that makes a `{pagedown}` poster format
 poster_format <- function(...) {
   rlang::check_installed("pagedown", "to make posters.")
-  pagedown::poster_relaxed(...)
+  add_lua_filters(pagedown::poster_relaxed(...))
 }

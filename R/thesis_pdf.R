@@ -23,15 +23,17 @@ thesis_pdf <- function(input = ".", ...) {
                                  author,
                                  "_",
                                  Sys.Date()),
-                        output_format = bookdown::pdf_book(
+                        output_format = add_lua_filters(bookdown::pdf_book(
                           latex_engine = "xelatex",
+                          pandoc_args = c("--metadata",
+                                          "ai-statement-placement=meta"),
                           template = system.file("rmarkdown",
                                                  "templates",
                                                  "thesis_pdf",
                                                  "resources",
                                                  "template.tex",
                                                  package = "iheiddown"),
-                          citation_package = "biblatex"))
+                          citation_package = "biblatex")))
   file.remove(c(list.files(pattern = ".*.maf", recursive = TRUE),
                 list.files(pattern = ".*.mtc", recursive = TRUE)))
 }
@@ -69,7 +71,7 @@ chapter_pdf <- function(input, ...) {
                                        "Chapter_",
                                        chapter, "_",
                                        Sys.Date()),
-                              output_format =
+                              output_format = add_lua_filters(
                                 rmarkdown::pdf_document(
                                   latex_engine = "xelatex",
                                   template =
@@ -78,7 +80,7 @@ chapter_pdf <- function(input, ...) {
                                                 "chapter_pdf",
                                                 "resources",
                                                 "template.tex",
-                                                package = "iheiddown")))
+                                                package = "iheiddown"))))
     file.remove(c(list.files(pattern = ".*.maf", recursive = TRUE),
                   list.files(pattern = ".*.mtc", recursive = TRUE)))
   } else {
@@ -91,7 +93,7 @@ chapter_pdf <- function(input, ...) {
                                            chapter,
                                            "_",
                                            Sys.Date()),
-                      output_format =
+                      output_format = add_lua_filters(
                         rmarkdown::pdf_document(latex_engine = "xelatex",
                                                 template =
                                                   system.file("rmarkdown",
@@ -100,7 +102,7 @@ chapter_pdf <- function(input, ...) {
                                                               "resources",
                                                               "template.tex",
                                                               package =
-                                                                "iheiddown")))
+                                                                "iheiddown"))))
   }
 }
 

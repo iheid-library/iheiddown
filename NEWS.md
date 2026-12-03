@@ -12,6 +12,15 @@
   - rstudioapi is used only if it is installed
 - Added `SystemRequirements: Pandoc (>= 3.1.8)`
 
+## AI statements
+
+- Added statements on the use of generative AI to all output formats
+  - Added the Lua filter `ai-statement.lua` for the `ai-statement` YAML field
+  - Added `ai_statement()` for formats that do not use Pandoc
+  - Added `ai_statement_filter()`, which returns the path to the Lua filter
+  - Added an `ai-statement` field to all templates
+  - Added the statement to the front matter of the thesis
+
 ## Thesis
 
 - Improved `thesis_pdf()` and `chapter_pdf()`
@@ -54,6 +63,7 @@
 
 - Added tests for the YAML fields that the output formats read
 - Added tests for the word counts and the bibstats functions
+- Added tests that compare the Lua filter with `ai_statement()`
 - Removed network calls from the bibstats tests by mocking gender
 - Updated the tests to testthat edition 3
 

@@ -23,12 +23,12 @@ problemset_pdf <- function(input, ...) {
   rmarkdown::render(input,
                     output_file = paste0(code, "_ProblemSet_", Sys.Date()),
                     ...,
-                    output_format = rmarkdown::pdf_document(
+                    output_format = add_lua_filters(rmarkdown::pdf_document(
                       latex_engine = "xelatex",
                       template = system.file("rmarkdown",
                                              "templates",
                                              "problemset_pdf",
                                              "resources",
                                              "template.tex",
-                                             package = "iheiddown")))
+                                             package = "iheiddown"))))
 }

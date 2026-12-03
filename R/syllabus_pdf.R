@@ -29,11 +29,9 @@ syllabus_pdf <- function(input, ...) {
                            "resources",
                            "template.tex",
                            package = "iheiddown"))
-  # Add lua filter
-  output_format$pandoc$lua_filters <- c(
-    rmarkdown::pandoc_path_arg(rmarkdown::pkg_file_lua(filters = "color-text.lua",
-                                                      package = "iheiddown")), 
-    output_format$pandoc$lua_filters)
+  # Add lua filters
+  output_format <- add_lua_filters(output_format,
+                                   c("color-text.lua", "ai-statement.lua"))
   # Render stuff
   rmarkdown::render(input,
                     output_file = paste0(code, "_Syllabus_", Sys.Date()),
