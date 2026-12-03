@@ -45,6 +45,7 @@
   - Fixed citations for Pandoc 3.1.8 and later
     - Previously the problem set template failed with "Lonely \item"
   - Fixed undefined citation links in problem sets, which also loaded biblatex
+- Updated the syllabus template for 2026--2027, without the pandemic notice
 
 ## Bibliography
 
