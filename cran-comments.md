@@ -1,12 +1,13 @@
 ## Test environments
 
-* local R installation, aarch64-apple-darwin20, R 4.5.2
-* Mac OS X 11.6.5 (on Github), R 4.5.2
-* Microsoft Windows Server 2022 10.0.20348 (on Github), R 4.5.2
-* Ubuntu 20.04.4 (on Github), R 4.5.2
+* local R installation, aarch64-apple-darwin23, R 4.6.1
+* macOS 26 (arm64, `macos-latest` on GitHub Actions), R 4.6.2
+* Windows Server 2025 (`windows-latest` on GitHub Actions), R 4.6.2
+* Ubuntu 26.04 (`ubuntu-latest` on GitHub Actions), R 4.6.2
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
 
-- Fixed moved html links
+- This is a major release (1.0.0). It reduces the hard dependencies
+  from 19 packages to 5, and it needs Pandoc 3.1.8 or later.

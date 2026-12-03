@@ -83,6 +83,7 @@
 - Added tests that compare the Lua filter with `ai_statement()`
 - Removed network calls from the bibstats tests by mocking gender
 - Updated the tests to testthat edition 3
+- Fixed the theme tests, which tested the caption twice and the y axis never
 
 # iheiddown 0.9.9
 
