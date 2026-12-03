@@ -37,6 +37,7 @@
   - Fixed citations in chapters for Pandoc 3.1.8 and later
   - Fixed an "Incompatible color definition" LaTeX warning for each colour
 - Replaced the ganttrify example in the thesis template with a ggplot2 chart
+- Replaced the citr section in the thesis template with the visual editor
 
 ## Syllabus and problem sets
 
