@@ -47,6 +47,10 @@
   - Fixed undefined citation links in problem sets, which also loaded biblatex
 - Updated the syllabus template for 2026--2027, without the pandemic notice
 
+## Presentations
+
+- Fixed the `logo-iheid_white` class, whose logo file was missing
+
 ## Bibliography
 
 - Improved the bibstats functions
