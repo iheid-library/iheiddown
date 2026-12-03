@@ -11,6 +11,11 @@
   - Added an error that asks for the file outside RStudio and Positron
   - rstudioapi is used only if it is installed
 - Added `SystemRequirements: Pandoc (>= 3.1.8)`
+- Updated the CI workflows to the current versions of the actions
+  - Added a job that renders all templates and saves the examples
+  - Added PR metadata checks for the version, the title and the description
+  - Dropped the installation of packages from GitHub
+  - Dropped the README job, which pushed to `master`
 
 ## AI statements
 

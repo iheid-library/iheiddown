@@ -136,7 +136,7 @@ file.rename(file.path(target_path, name), file.path(target_path,
 # Deploy examples on the website as well by copying them to /docs
 
 target_dir <- "docs/sample_output"
-dir.create(target_dir)
+dir.create(target_dir, recursive = TRUE, showWarnings = FALSE)
 # Thesis
 file.copy("00-Example/versions/IHEIDThesisExample.pdf",
           target_dir,
