@@ -18,6 +18,7 @@
   - Fixed the output file name for names with spaces or quotes
   - Fixed the error for a chapter with no `in_context:` field
   - Fixed citations in chapters for Pandoc 3.1.8 and later
+- Replaced the ganttrify example in the thesis template with a ggplot2 chart
 
 ## Syllabus and problem sets
 
