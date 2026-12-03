@@ -10,8 +10,7 @@ Description: A set of tools for writing documents
     The package includes additional functions for institutional color palettes,
     an institutional 'ggplot' theme, a function for counting manuscript words,
     and a bibliographical analysis toolkit.
-Date: 2026-05-07
-Version: 0.9.9
+Version: 1.0.0
 Authors@R: 
     c(person(given = "James",
            family = "Hollway",

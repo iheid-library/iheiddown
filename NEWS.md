@@ -1,3 +1,20 @@
+# iheiddown 1.0.0
+
+## Thesis
+
+- Improved `thesis_pdf()` and `chapter_pdf()`
+  - Fixed the output file name for names with spaces or quotes
+  - Fixed the error for a chapter with no `in_context:` field
+
+## Syllabus and problem sets
+
+- Improved `syllabus_pdf()` and `problemset_pdf()`
+  - Fixed the output file name for course codes with spaces or quotes
+
+## Tests
+
+- Added tests for the YAML fields that the output formats read
+
 # iheiddown 0.9.9
 
 ## Package updates:

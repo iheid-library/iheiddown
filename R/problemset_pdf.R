@@ -19,9 +19,7 @@
 #'     # Replace with whatever the name of this file is, e.g. "MINT001.Rmd"
 #' }
 problemset_pdf <- function(input, ...) {
-  code <- readLines(input)
-  code <- code[grepl("^code:", code)]
-  code <- strsplit(code, " ")[[1]][2]
+  code <- yaml_field(input, "code")
   rmarkdown::render(input,
                     output_file = paste0(code, "_ProblemSet_", Sys.Date()),
                     ...,

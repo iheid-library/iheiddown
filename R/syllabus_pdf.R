@@ -19,9 +19,7 @@
 #'     # Replace with whatever the name of this file is, e.g. "MINT001.Rmd"
 #' }
 syllabus_pdf <- function(input, ...) {
-  code <- readLines(input)
-  code <- code[grepl("^code:", code)]
-  code <- strsplit(code, " ")[[1]][2]
+  code <- yaml_field(input, "code")
   # Set base format
   output_format <- rmarkdown::pdf_document(
     latex_engine = "xelatex",
