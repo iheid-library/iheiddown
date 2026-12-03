@@ -16,6 +16,9 @@
   - Added PR metadata checks for the version, the title and the description
   - Dropped the installation of packages from GitHub
   - Dropped the README job, which pushed to `master`
+- Added `.github/CONTRIBUTING.md`
+- Updated the links to the repository and the website to `iheid-library`
+- Updated the RStudio download link in the README, which redirected
 
 ## AI statements
 

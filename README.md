@@ -9,16 +9,16 @@
 maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html#maturing)
 ![CRAN/METACRAN](https://img.shields.io/cran/v/iheiddown) ![GitHub
 release (latest by
-date)](https://img.shields.io/github/v/release/jhollway/iheiddown)
+date)](https://img.shields.io/github/v/release/iheid-library/iheiddown)
 ![GitHub Release
-Date](https://img.shields.io/github/release-date/jhollway/iheiddown)
+Date](https://img.shields.io/github/release-date/iheid-library/iheiddown)
 ![GitHub
-issues](https://img.shields.io/github/issues-raw/jhollway/iheiddown)
-<!-- [![HitCount](http://hits.dwyl.com/jhollway/iheiddown.svg)](http://hits.dwyl.com/jhollway/iheiddown) -->
+issues](https://img.shields.io/github/issues-raw/iheid-library/iheiddown)
+<!-- [![HitCount](http://hits.dwyl.com/iheid-library/iheiddown.svg)](http://hits.dwyl.com/iheid-library/iheiddown) -->
 [![Codecov test
-coverage](https://codecov.io/gh/jhollway/iheiddown/branch/main/graph/badge.svg)](https://app.codecov.io/gh/jhollway/iheiddown?branch=main)
+coverage](https://codecov.io/gh/iheid-library/iheiddown/branch/main/graph/badge.svg)](https://app.codecov.io/gh/iheid-library/iheiddown?branch=main)
 [![CodeFactor](https://www.codefactor.io/repository/github/iheid-library/iheiddown/badge/main)](https://www.codefactor.io/repository/github/iheid-library/iheiddown/overview/main)
-<!-- ![GitHub All Releases](https://img.shields.io/github/downloads/jhollway/iheiddown/total) -->
+<!-- ![GitHub All Releases](https://img.shields.io/github/downloads/iheid-library/iheiddown/total) -->
 <!-- badges: end -->
 
 ## Table of Contents
@@ -117,7 +117,7 @@ system<sup>[2](#myfootnote2)</sup>:
 
 -   [R](https://cran.r-project.org)
 -   [RStudio version 1.2 or
-    higher](https://posit.co/download/rstudio-desktop#download), and
+    higher](https://docs.posit.co/ide/user/), and
 -   [LaTeX](https://www.latex-project.org/get/) or
     [MiKTeX](https://miktex.org/howto/install-miktex/)<sup>[1](#myfootnote1)</sup>
 
@@ -145,9 +145,9 @@ the `{remotes}` package from CRAN and then enter the following commands
 into the console:
 
 -   For latest stable version:
-    `remotes::install_github("jhollway/iheiddown")`
+    `remotes::install_github("iheid-library/iheiddown")`
 -   For latest development version:
-    `remotes::install_github("jhollway/iheiddown@develop")`
+    `remotes::install_github("iheid-library/iheiddown@develop")`
 
 Alternatively, you can find the binaries for all major OSes – Windows,
 Mac, and Linux – by looking up the latest release of the package

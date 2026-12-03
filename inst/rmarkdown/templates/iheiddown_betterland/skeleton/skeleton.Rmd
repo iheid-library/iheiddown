@@ -12,9 +12,9 @@ affiliation:
     address: Department of International Ring Study, Central University of Middle Earth
 main_findings:
   - "Make **better posters** with RMarkdown + **{iheiddown}**."
-  - '![](https://raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png){.main_pic}'
-logoleft_name: '![](https://raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png){.main-img-left}'
-logoright_name: '![](https://raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png){.main-img-right}'
+  - '![](https://raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png){.main_pic}'
+logoleft_name: '![](https://raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png){.main-img-left}'
+logoright_name: '![](https://raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png){.main-img-right}'
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
 # Write `ai-statement: false` if you used none.
 ai-statement:

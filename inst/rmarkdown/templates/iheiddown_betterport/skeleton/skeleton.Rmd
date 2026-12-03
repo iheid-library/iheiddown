@@ -25,9 +25,9 @@ affiliation:
     address:  Department of Wraith-World Studies, Eastern University of Middle Earth
 main_findings:
   - "Make **better posters** with RMarkdown + **{iheiddown}**."
-logoleft_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
-logoright_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
-logocenter_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
+logoleft_name: https&#58;//raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png
+logoright_name: https&#58;//raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png
+logocenter_name: https&#58;//raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
 # Write `ai-statement: false` if you used none.
 ai-statement:

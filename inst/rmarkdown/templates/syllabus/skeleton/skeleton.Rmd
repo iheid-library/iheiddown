@@ -67,7 +67,7 @@ policies: |
 bibimport: |
   Are you using a bibliography manager like Zotero or Mendeley to manage your
   PDFs?
-  [Click here](https://raw.githubusercontent.com/jhollway/iheiddown/main/inst/rmarkdown/templates/syllabus/skeleton/references.bib) to get the `.bib` file of this course to
+  [Click here](https://raw.githubusercontent.com/iheid-library/iheiddown/main/inst/rmarkdown/templates/syllabus/skeleton/references.bib) to get the `.bib` file of this course to
   import it into your software of choice!
 
 #####################
