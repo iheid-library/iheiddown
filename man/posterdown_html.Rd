@@ -48,6 +48,7 @@ R Markdown output format to pass to
 These functions render different versions of the original \code{{posterdown}}
 templates with a little IHEID twist to them. All exports are in HTML format.
 You can save them by printing them to PDF via a modern browser.
+These functions need the \code{{pagedown}} package.
 
 The output format \code{poster_betterland()} mimics the style of the
 BetterPoster movement from twitter with an IHEID twist.

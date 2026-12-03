@@ -21,37 +21,25 @@ export(syllabus_pdf)
 export(theme_iheid)
 export(thesis_pdf)
 export(total_pages)
-import(crayon)
-import(dplyr)
-importFrom(bib2df,bib2df)
-importFrom(bookdown,pdf_book)
-importFrom(bookdown,preview_chapter)
-importFrom(bookdown,render_book)
-importFrom(fs,path_dir)
-importFrom(ggplot2,element_blank)
-importFrom(ggplot2,element_line)
-importFrom(ggplot2,element_rect)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,margin)
-importFrom(ggplot2,theme)
+importFrom(bookdown,
+  pdf_book,
+  preview_chapter,
+  render_book
+)
+importFrom(ggplot2,
+  element_blank,
+  element_line,
+  element_rect,
+  element_text,
+  margin,
+  theme
+)
 importFrom(grDevices,rgb)
-importFrom(graphics,image)
-importFrom(graphics,par)
-importFrom(graphics,rect)
-importFrom(graphics,text)
-importFrom(pdftools,pdf_text)
-importFrom(readr,read_lines)
-importFrom(rlang,.data)
+importFrom(graphics,
+  image,
+  par,
+  rect,
+  text
+)
 importFrom(rmarkdown,pdf_document)
-importFrom(rstudioapi,getSourceEditorContext)
-importFrom(servr,daemon_list)
-importFrom(servr,daemon_stop)
-importFrom(stats,na.omit)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_split)
-importFrom(tibble,as_tibble)
-importFrom(tidytext,unnest_tokens)
-importFrom(usethis,ui_info)
 importFrom(utils,file.edit)
-importFrom(utils,install.packages)
-importFrom(xaringan,inf_mr)

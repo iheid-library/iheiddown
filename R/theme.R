@@ -1,7 +1,7 @@
 #' A ggplot2 theme for IHEID style plots. Adapted from Hrbrmstr's ipsum theme.
 #' 
 #' @importFrom ggplot2 theme margin element_text element_blank element_line
-#' element_rect
+#'   element_rect
 #' @param base_family,base_size base font family and size
 #' @param plot_title_family,plot_title_face,plot_title_size,plot_title_margin
 #' plot title family, face, size and margi
@@ -25,7 +25,6 @@
 #' @return Themes the current ggplot to current IHEID guidelines.
 #' @examples
 #' library(ggplot2)
-#' library(dplyr)
 #'
 #' # seminal scatterplot
 #' ggplot(mtcars, aes(mpg, wt)) +
@@ -37,8 +36,8 @@
 #'   theme_iheid()
 #'
 #' # seminal bar chart
-#' count(mpg, class) %>%
-#'   ggplot(aes(class, n)) +
+#' counts <- as.data.frame(table(class = mpg$class), responseName = "n")
+#' ggplot(counts, aes(class, n)) +
 #'   geom_col() +
 #'   geom_text(aes(label=n), nudge_y=3) +
 #'   labs(x="Fuel efficiency (mpg)", y="Weight (tons)",

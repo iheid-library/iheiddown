@@ -31,6 +31,9 @@ Use the \pkg{servr} package to continuously serve and reload
 the Rmd document. Run \code{preview_start()} function while viewing the Rmd
 panel of your presentation. To stop the server, run \code{preview_stop()}.
 }
+\details{
+These functions need the \code{{xaringan}} and \code{{servr}} packages.
+}
 \references{
 xaringan
 }

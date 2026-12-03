@@ -1,5 +1,16 @@
 # iheiddown 1.0.0
 
+## Package
+
+- Reduced Imports from 19 packages to 5: bookdown, cli, ggplot2, rlang, rmarkdown
+  - Moved bib2df, gender, pagedown, pdftools, rstudioapi, servr, xaringan
+    to Suggests
+  - Dropped crayon, dplyr, fs, readr, stringr, tibble, tidytext, usethis
+- Improved messages, warnings and errors by using cli
+- Improved functions that use the file open in the editor
+  - Added an error that asks for the file outside RStudio and Positron
+  - rstudioapi is used only if it is installed
+
 ## Thesis
 
 - Improved `thesis_pdf()` and `chapter_pdf()`
@@ -11,9 +22,35 @@
 - Improved `syllabus_pdf()` and `problemset_pdf()`
   - Fixed the output file name for course codes with spaces or quotes
 
+## Bibliography
+
+- Improved the bibstats functions
+  - Fixed citations in brackets, e.g. `[@key]`, and many citations on a line
+  - Fixed email addresses that were counted as citations
+  - Fixed the error message when no `.bib` file is found
+  - Fixed the search for `.bib` files, which matched e.g. `notbib.txt`
+  - Added the use of all entries if no Rmd file is given or open
+- Improved `percent_female()`
+  - Fixed "attempt to apply non-function" when gender gave a message
+  - Added a warning in place of an error if the lookup fails
+  - Updated the documentation to say that the names go to genderize.io
+- Added the biblatex `date` field as a source of years in `mean_year()`
+
+## Word counts
+
+- Improved `count_words()`
+  - Fixed the first line of each section, which was not counted
+  - Fixed lines with inline R code, which were not counted
+  - Fixed HTML comments over many lines, which were counted
+  - Replaced tidytext with a base R tokenizer
+- Fixed `count_words2()`, which failed on every call
+
 ## Tests
 
 - Added tests for the YAML fields that the output formats read
+- Added tests for the word counts and the bibstats functions
+- Removed network calls from the bibstats tests by mocking gender
+- Updated the tests to testthat edition 3
 
 # iheiddown 0.9.9
 

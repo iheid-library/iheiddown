@@ -3,6 +3,7 @@
 #' These functions render different versions of the original `{posterdown}`
 #' templates with a little IHEID twist to them. All exports are in HTML format.
 #' You can save them by printing them to PDF via a modern browser.
+#' These functions need the `{pagedown}` package.
 #'
 #' @param ... Additional arguments to `rmarkdown::html_document`
 #' @param template Additional argument passed to `pagedown::poster_relaxed`.
@@ -31,7 +32,7 @@ iheiddown_poster <- function(...,
 	                       "template.html",
 	                       package = "iheiddown"), 
 	css = NULL) {
-	pagedown::poster_relaxed(...,
+	poster_format(...,
 	                         css = css,
 	                         template = template)
 }
@@ -48,7 +49,7 @@ iheiddown_betterland <- function(...,
                                                    "template.html",
                                                    package = "iheiddown"),
                             css = NULL) {
-  pagedown::poster_relaxed(...,
+  poster_format(...,
                            css = css,
                            template = template)
 }
@@ -65,7 +66,13 @@ iheiddown_betterport <- function(...,
                                                          "template.html",
                                                          package = "iheiddown"),
                                   css = NULL) {
-  pagedown::poster_relaxed(...,
+  poster_format(...,
                            css = css,
                            template = template)
+}
+
+# Helper function that makes a `{pagedown}` poster format
+poster_format <- function(...) {
+  rlang::check_installed("pagedown", "to make posters.")
+  pagedown::poster_relaxed(...)
 }

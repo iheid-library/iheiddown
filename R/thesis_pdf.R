@@ -46,7 +46,6 @@ thesis_pdf <- function(input = ".", ...) {
 #' .Rmd document
 #' @importFrom bookdown preview_chapter
 #' @importFrom rmarkdown pdf_document
-#' @import crayon
 #' @return A modified \code{pdf_document} based on the IHEID Thesis LaTeX
 #'   template
 #' @examples
@@ -61,7 +60,7 @@ chapter_pdf <- function(input, ...) {
   chapter <- yaml_field(input, "chapter")
   in_context <- isTRUE(rmarkdown::yaml_front_matter(input)$in_context)
   if (in_context) {
-    message("In-context rendering")
+    cli::cli_inform(c("i" = "In-context rendering"))
     #Render chapter
     bookdown::preview_chapter(input = input, ...,
                               output_file =
@@ -83,7 +82,7 @@ chapter_pdf <- function(input, ...) {
     file.remove(c(list.files(pattern = ".*.maf", recursive = TRUE),
                   list.files(pattern = ".*.mtc", recursive = TRUE)))
   } else {
-    message("Out of context rendering")
+    cli::cli_inform(c("i" = "Out of context rendering"))
     #Render chapter
     rmarkdown::render(input, ...,
                       output_file = paste0("versions/",
