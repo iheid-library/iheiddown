@@ -49,6 +49,8 @@ navbar:
         href: articles/problemset.html
       - text: Poster
         href: articles/poster.html
+      - text: Quarto
+        href: articles/quarto.html
     examples:
       text: Examples
       menu:
@@ -74,6 +76,9 @@ reference:
     contents:
       - ends_with("_pdf")
       - starts_with("iheiddown_")
+  - title: "Quarto templates"
+    contents:
+      - use_quarto
   - title: "Rendering functions"
     contents:
       - starts_with("preview")

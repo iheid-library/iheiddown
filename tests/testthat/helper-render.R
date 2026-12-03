@@ -37,3 +37,38 @@ pdf_text <- function(file) {
   if (!requireNamespace("pdftools", quietly = TRUE)) return(NULL)
   paste(pdftools::pdf_text(file), collapse = "\n")
 }
+
+# The Quarto command, from QUARTO_PATH or the PATH, or "" if there is none
+quarto_bin <- function() {
+  path <- Sys.getenv("QUARTO_PATH")
+  if (nzchar(path) && file.exists(path)) return(path)
+  unname(Sys.which("quarto"))
+}
+
+skip_if_no_quarto <- function(packages = character()) {
+  skip_on_cran()
+  skip_if_not(nzchar(quarto_bin()), "Quarto is not available")
+  for (package in packages) skip_if_not_installed(package)
+}
+
+# Copies `template` with use_quarto() to a new temporary folder,
+# renders `file` there with Quarto, and returns the folder.
+# `args` are more arguments for `quarto render`, such as c("--to", "typst").
+render_quarto <- function(template, file, args = character()) {
+  dir <- tempfile("iheiddown-quarto-")
+  suppressMessages(use_quarto(template, dir))
+  old <- setwd(dir)
+  on.exit(setwd(old), add = TRUE)
+  # As in render_template(): TeX and Typst tools may keep caches in TMPDIR
+  old_tmp <- Sys.getenv("TMPDIR", unset = NA)
+  Sys.setenv(TMPDIR = dir)
+  on.exit(if (is.na(old_tmp)) Sys.unsetenv("TMPDIR") else
+    Sys.setenv(TMPDIR = old_tmp), add = TRUE)
+  output <- system2(quarto_bin(), c("render", file, args, "--quiet"),
+                    stdout = TRUE, stderr = TRUE)
+  status <- attr(output, "status")
+  if (!is.null(status) && status != 0) {
+    fail(paste(c("quarto render failed:", output), collapse = "\n"))
+  }
+  dir
+}

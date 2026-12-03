@@ -1,0 +1,68 @@
+title: IHEID thesis
+author: iheiddown
+version: 1.0.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    common:
+      filters:
+        - ai-statement.lua
+      # The thesis prints the AI statement in its front matter
+      ai-statement-placement: meta
+      number-sections: true
+      number-depth: 2
+      toc: true
+      toc-depth: 2
+      lof: true
+      lot: true
+    # PDF with LaTeX: the layout of iheiddown::thesis_pdf()
+    pdf:
+      documentclass: report
+      papersize: a4
+      fontsize: 11pt
+      pdf-engine: xelatex
+      # Droid Serif for the text and TeX Gyre Heros (like Helvetica) for
+      # the headings, as in thesis_pdf(). Both come with TeX Live and TinyTeX.
+      mainfont: DroidSerif
+      mainfontoptions:
+        - Extension=.ttf
+        - UprightFont=*-Regular
+        - BoldFont=*-Bold
+        - ItalicFont=*-Italic
+        - BoldItalicFont=*-BoldItalic
+      sansfont: texgyreheros
+      sansfontoptions:
+        - Extension=.otf
+        - UprightFont=*-regular
+        - BoldFont=*-bold
+        - ItalicFont=*-italic
+        - BoldItalicFont=*-bolditalic
+      classoption: [oneside]
+      geometry:
+        - includehead
+        - hmargin=3.1cm
+        - top=2.5cm
+        - bottom=2.7cm
+        - headsep=.8cm
+        - footskip=1.2cm
+      colorlinks: true
+      linkcolor: iheidred
+      citecolor: iheidred
+      urlcolor: black
+      toccolor: black
+      template-partials:
+        - before-title.tex
+        - title.tex
+        - before-body.tex
+        - toc.tex
+    # PDF with Typst: the same layout, with no LaTeX installation
+    typst:
+      papersize: a4
+      # Pandoc formats the citations, as for LaTeX, with the same CSL style
+      citeproc: true
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+      # PNG figures: the SVG device needs Cairo, which not every R has
+      fig-format: png
+      fig-dpi: 300

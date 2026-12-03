@@ -57,7 +57,10 @@ conventions and regulations, and a few tools that help to write them.
 | Output format functions, e.g. `thesis_pdf()`, `syllabus_pdf()` | `R/<format>.R` |
 | Template skeletons that `rmarkdown::draft()` copies for the user | `inst/rmarkdown/templates/<template>/skeleton/` |
 | LaTeX and HTML templates that Pandoc fills | `inst/rmarkdown/templates/<format>/resources/` |
-| Lua filters that Pandoc runs | `inst/rmarkdown/lua/` |
+| Lua filters that Pandoc runs (the Quarto extensions use them too) | `inst/rmarkdown/lua/` |
+| Quarto extensions: one format for each template | `inst/quarto/_extensions/iheid-<template>/` |
+| Quarto starter files that `use_quarto()` copies | `inst/quarto/templates/<template>/` |
+| The Institute's colours and fonts for Quarto | `inst/quarto/_brand.yml` |
 | Palettes and the ggplot2 theme | `R/palettes.R`, `R/theme.R` |
 | Word counts and bibliography statistics | `R/count_words.R`, `R/bibstats.R`, `R/bibfix.R` |
 | Shared helpers, e.g. `active_file()` | `R/utils.R` |
@@ -208,7 +211,7 @@ writes to `docs/sample_output/`.
 `NEWS.md` groups each version's changes under `##` headings.
 Lead with `## Package` (package-wide, website and infrastructure changes),
 then the areas of the package in this order:
-`## AI statements`, `## Thesis`, `## Syllabus and problem sets`,
+`## AI statements`, `## Quarto`, `## Thesis`, `## Syllabus and problem sets`,
 `## Presentations`, `## Posters`, `## Bibliography`, `## Word counts`,
 `## Graphics`, and last `## Tests`.
 Each heading appears at most once per version.

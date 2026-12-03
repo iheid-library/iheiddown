@@ -85,6 +85,8 @@ jobs:
 
       - uses: r-lib/actions/setup-tinytex@v2
 
+      - uses: quarto-dev/quarto-actions/setup@v2
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           cache-version: 2
@@ -99,6 +101,9 @@ jobs:
           find . -name "*.log" -maxdepth 3 -print -exec tail -n 200 {} \;
           exit 1
           }
+
+      - name: Render the Quarto templates
+        run: Rscript -e 'testthat::test_local(filter = "use_quarto", stop_on_failure = TRUE)'
 
       - name: Save the rendered examples
         uses: actions/upload-artifact@v7

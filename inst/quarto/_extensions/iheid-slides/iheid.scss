@@ -1,0 +1,63 @@
+/*-- scss:defaults --*/
+// Visual identity of the Geneva Graduate Institute (March 2025):
+// the institutional red for titles and links, Arial for the text.
+$iheid-red: #E2001A;
+$iheid-grey: #404040;
+
+$font-family-sans-serif: Arial, "Helvetica Neue", Helvetica, sans-serif;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-font-weight: 700;
+$presentation-heading-color: $iheid-red;
+$presentation-heading-text-transform: none;
+$body-color: #000000;
+$link-color: $iheid-red;
+$presentation-h1-font-size: 2em;
+$presentation-h2-font-size: 1.5em;
+
+/*-- scss:rules --*/
+.reveal .progress span {
+  background: $iheid-red;
+}
+
+.reveal .slide-number {
+  color: $iheid-grey;
+  background-color: transparent;
+}
+
+// The title slide: the title in red, a red rule under it
+.reveal .quarto-title-block .title {
+  color: $iheid-red;
+  border-bottom: 4px solid $iheid-red;
+  padding-bottom: 0.3em;
+}
+
+.reveal .quarto-title-block .subtitle {
+  color: $iheid-grey;
+}
+
+// A slide with a red background: `## Title {.inverse background-color="#E2001A"}`
+.reveal .slides section.inverse,
+.reveal .slides section.inverse h1,
+.reveal .slides section.inverse h2,
+.reveal .slides section.inverse h3,
+.reveal .slides section.inverse a {
+  color: #FFFFFF;
+}
+
+.reveal blockquote {
+  border-left: 4px solid $iheid-red;
+  box-shadow: none;
+  font-style: italic;
+}
+
+// The last item of an incremental list in red: `::: {.incremental .highlight-last}`
+.reveal .highlight-last li.current-fragment {
+  color: $iheid-red;
+}
+
+// White text on slides with a dark background, such as the red sections
+.reveal.has-dark-background .footer,
+.reveal.has-dark-background .slide-number,
+.reveal .slides section.inverse code {
+  color: #FFFFFF;
+}

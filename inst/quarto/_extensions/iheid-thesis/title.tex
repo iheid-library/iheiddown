@@ -1,0 +1,20 @@
+\title{$title$$if(subtitle)$\\[0.3em]\large $subtitle$$endif$}
+\author{$firstnames$ $lastnames$}
+\makeatletter
+\renewcommand\maketitle{%
+  \vspace*{3cm}
+  \centering{
+  \Large\sffamily\textbf{\@title}
+  \vspace{1cm}\par
+  \centering\large\sffamily\textbf{THESIS}\\
+  submitted at the Geneva Graduate Institute\\
+  in fulfillment of the requirements of the\\
+  $department$
+  \vspace*{0.5cm}\par
+  \centering\large\sffamily{by\\
+  \vspace{0.5cm}
+  $firstnames$ $lastnames$}
+  \bigskip\par
+  }
+}
+\makeatother

@@ -1,0 +1,88 @@
+project:
+  type: book
+  # The PDF goes in this folder
+  output-dir: versions
+
+book:
+  title: "A Thesis Template for the Geneva Graduate Institute"
+  subtitle: "Written with Quarto"
+  author: "Author Name"
+  # The name of the PDF file in the versions folder
+  output-file: thesis
+  # The chapters, in order. Add, rename or remove files here.
+  chapters:
+    - index.qmd
+    - 01-introduction.qmd
+    - 02-literature.qmd
+    - 03-method.qmd
+    - 04-results.qmd
+    - 05-conclusion.qmd
+    - references.qmd
+  appendices:
+    - appendix.qmd
+
+####################
+## Thesis details ##
+####################
+# These go on the title pages.
+firstnames: Author
+lastnames: Name
+thesisno: 12345
+phd: true # Or: false for a master's thesis
+department: Your Department
+degreeyear: 2027
+supervisor: Gandalf the Grey
+secondreader: Galadriel
+examiner: Aragorn II Elessar # only for a PhD; otherwise delete this line
+# The signed document from the Secretariat, for a PhD.
+# Put the PDF in the figures folder.
+# secretariat-document: figures/SecretariatDocument.pdf
+
+# The abstract, the dedication and the acknowledgements
+metadata-files:
+  - front-matter.yml
+
+#####################
+## Generative AI   ##
+#####################
+# Say whether and how you used generative AI tools.
+# Write `ai-statement: false` if you used none,
+# or give your own text with `ai-statement: "..."`.
+# Give the version of each tool and when you used it, as the Institute's
+# "Rules and Good Practices for Ethical Use of Artificial Intelligence
+# in Academic Work" ask.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  tools: ["Tool name and version (Provider, Month Year)"]
+  uses: [describe each use]
+
+####################
+## Bibliography   ##
+####################
+bibliography: [bib/references.bib, bib/packages.bib]
+# Any style from https://www.zotero.org/styles. The default is Chicago author-date.
+# csl: apa.csl
+
+#####################
+## Output options  ##
+#####################
+draft: false # true adds "DRAFT" and the date to the footer, and line numbers
+toc-depth: 2 # the depth of headings in the table of contents
+lof: true # a list of figures?
+lot: true # a list of tables?
+
+# The thesis renders with LaTeX, as iheiddown::thesis_pdf() does.
+# To render with Typst, which is fast and needs no LaTeX installation,
+# put a `#` before `iheid-thesis-pdf` and remove the `#` before
+# `iheid-thesis-typst`. Both make versions/thesis.pdf.
+format:
+  iheid-thesis-pdf: default
+  # iheid-thesis-typst: default
+
+# Run R code with knitr in every chapter, also in chapters with no code chunk
+engine: knitr
+
+execute:
+  echo: false
+  warning: false
+  message: false

@@ -1,0 +1,154 @@
+---
+####################
+## Metadata       ##
+####################
+course: Mathematics of Ring-bearing
+title: Problem Set 1
+date: today
+date-format: "D MMMM YYYY"
+author:
+  - Gandalf the Grey
+  - Frodo Baggins
+# This is the YAML (YAML Ain't Markup Language) header that includes
+# metadata used to produce the document.
+# Be careful with spacing in this header!
+# Two spaces at the start of the line create indentation,
+# which embeds the parameter in a hierarchy.
+
+#####################
+## Generative AI   ##
+#####################
+# Say whether and how you used generative AI tools.
+# Write `ai-statement: false` if you used none,
+# or give your own text with `ai-statement: "..."`.
+# Give the version of each tool and the date you used it, as the
+# Institute's "Rules and Good Practices for Ethical Use of Artificial
+# Intelligence in Academic Work" ask.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  tools: ["Tool name and version (Provider, Month Year)"]
+  uses: [describe each use]
+
+#####################
+## Bibliography    ##
+#####################
+bibliography: [references.bib, packages.bib]
+csl: chicago-author-date.csl
+nocite: '@*' # Adds all elements in bib file to bibliography
+
+#####################
+## Output Options  ##
+#####################
+format: iheid-problemset-typst
+execute:
+  echo: false
+knitr:
+  opts_chunk:
+    fig.align: center
+    fig.asp: 0.7
+    out.width: 80%
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Cite all the packages that this document loads
+knitr::write_bib(c("base", "knitr", "ggplot2", "modelsummary", "iheiddown"),
+                 "packages.bib")
+```
+
+# Problem 1: Escaping the Shire
+
+Solving problem sets will be a weekly ritual at IHEID if you are taking
+quantitative courses at the Graduate Institute.
+The `{iheiddown}` problem set template lets you focus on solving the problem
+set rather than on formatting [@iheiddown2020].
+Since your documents are written in Quarto, you do not need to learn
+LaTeX or Typst.
+Finally, you can code and interpret your results at the same time,
+which speeds up your workflow!
+
+# Problem 2: Hiding in forests
+
+Your problem sets will contain some text, probably the solution to a
+strange mathematical model and maybe even some pretty graphs.
+The good news is that you can type that really easily in your Quarto file!
+
+## Tables
+
+The following example shows a simple way to estimate several models and
+summarize them in a clear way using the
+[`{modelsummary}`](https://modelsummary.com) package.
+
+```{r}
+#| label: tbl-models
+#| tbl-cap: "Models of fuel efficiency"
+#| echo: true
+library(modelsummary)
+
+# A list of models, all estimated on data that come with R
+models <- list(
+  "OLS 1" = lm(mpg ~ wt, data = mtcars),
+  "OLS 2" = lm(mpg ~ wt + hp, data = mtcars),
+  "Logit" = glm(am ~ wt + hp, family = binomial, data = mtcars)
+)
+
+modelsummary(models)
+```
+
+## Graphs
+
+```{r}
+#| label: fig-mpg
+#| fig-cap: "Fuel efficiency and weight"
+library(ggplot2)
+ggplot(mtcars, aes(mpg, wt)) +
+  geom_point() +
+  labs(x = "Fuel efficiency (mpg)", y = "Weight (tons)",
+       title = "Seminal ggplot2 scatterplot example",
+       subtitle = "A plot that is only useful for demonstration purposes",
+       caption = "Brought to you by {iheiddown}") +
+  iheiddown::theme_iheid()
+```
+
+@fig-mpg and @tbl-models are numbered and linked for you.
+
+# Problem 3: Resisting the power of the Ring
+
+Writing equations is straightforward too!
+They follow the standard LaTeX math syntax, as shown below,
+and Quarto converts them for you.
+See [this guide](https://www.overleaf.com/learn/latex/Mathematical_expressions)
+for a more comprehensive overview of the math syntax.
+
+$$
+E(\text{Escaping} \mid \text{Magic}) = \frac{a}{b}
+$$ {#eq-escape}
+
+You can refer to @eq-escape by its label.
+
+# Problem 4: Melting things in volcanoes
+
+Inserting images is easy!
+Place the image in your main folder and use the following syntax
+(see the Quarto file).
+
+![Ideal place for melting rings](volcano.jpg){#fig-volcano width=80%}
+
+# Appendix
+
+You can show the code of all chunks at the end of the document.
+This is a good way to avoid cluttering your main body with
+code while still allowing your reader to see the code you executed to get
+your results.
+
+```{r}
+#| ref.label: !expr knitr::all_labels()
+#| echo: true
+#| eval: false
+```
+
+# References
+
+::: {#refs}
+:::

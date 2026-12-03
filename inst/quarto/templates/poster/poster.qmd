@@ -1,0 +1,110 @@
+---
+title: "A Reproducible Poster Title"
+author:
+  - name: Gandalf the Grey
+    affiliations:
+      - ref: ring
+  - name: Frodo Baggins
+    affiliations:
+      - ref: dragon
+affiliations:
+  - id: ring
+    name: Department of International Ring Studies, Geneva Graduate Institute
+  - id: dragon
+    name: Department of Dragon Studies, Geneva Graduate Institute
+
+# The layout of the poster:
+# - columns: a title band and the text in columns (landscape with 3 or more
+#   columns, portrait with 1 or 2);
+# - betterland: landscape, with the main finding in a red band in the middle;
+# - betterport: portrait, with the main finding in a red band under the title.
+poster-layout: betterland
+poster-columns: 3
+papersize: a0
+# The main finding, in one or two short sentences, in plain language.
+# The poster shows it in large type, so that people see it from far away.
+main-findings:
+  - "Make **better posters** with Quarto and iheiddown."
+  - "Write the poster in Markdown, and render it to PDF."
+
+# Say whether and how you used generative AI tools, as the Institute's
+# Rules and Good Practices ask. Give the name and version of each tool,
+# and when you used it. Write `ai-statement: false` if you used none.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  tools: ["Tool name and version (Provider, Month Year)"]
+  uses: [describe each use]
+
+bibliography: packages.bib
+format: iheid-poster-typst
+engine: knitr
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+knitr::write_bib(c("iheiddown", "knitr", "ggplot2"), "packages.bib")
+ggplot2::theme_set(iheiddown::theme_iheid(base_size = 20))
+```
+
+# Introduction
+
+This poster uses the `{iheiddown}` template for Quarto [@R-iheiddown].
+The `betterland` and `betterport` layouts follow the *better poster* idea
+of Mike Morrison: put the main finding in the middle, in large type,
+so that people see it as they walk past.
+Change the layout with `poster-layout` in the header.
+
+## Objectives
+
+1. Choose a layout.
+2. Write the content, with no distraction from the format.
+3. Render the poster to PDF.
+
+# Methods
+
+Write mathematics in LaTeX syntax between dollar signs:
+
+$$
+E = mc^2
+$$
+
+Cite a source with `@` and its key, as here [@R-knitr].
+Put your sources in a `.bib` file, and name the file in the header.
+
+# Results
+
+Give each figure a label that starts with `fig-`,
+and refer to it with `@`: see @fig-cars.
+
+```{r}
+#| label: fig-cars
+#| fig-cap: "Heavier cars use more fuel."
+#| out-width: 80%
+library(ggplot2)
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point(colour = "#E2001A", size = 4) +
+  labs(x = "Weight (tons)", y = "Fuel efficiency (mpg)")
+```
+
+Tables work in the same way, with a label that starts with `tbl-`:
+see @tbl-cars.
+
+```{r}
+#| label: tbl-cars
+#| tbl-cap: "The first cars in the data."
+knitr::kable(head(mtcars[1:4], 4))
+```
+
+# Conclusion
+
+A poster has little space.
+Keep the text short, and let the figures tell the story.
+
+# References
+
+::: {#refs}
+:::

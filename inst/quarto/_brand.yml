@@ -1,0 +1,47 @@
+# Visual identity of the Geneva Graduate Institute, for Quarto.
+# Source: "Charte graphique et règles de communication institutionnelle",
+# Service de la communication, March 2025.
+#
+# - The official colour is the institutional red. Titles use it.
+#   Body text is black or grey.
+# - Internal documents that do not go through the communication service
+#   use Arial only. (The website uses Montserrat. It is not declared here,
+#   because Quarto would then download it at each render.)
+# - Use the colours of centres and other entities only in their logos.
+meta:
+  name:
+    short: IHEID
+    full: Geneva Graduate Institute
+  link: https://www.graduateinstitute.ch
+
+# No `logo:` here: Quarto would then add the logo to every Typst page.
+# Each template places iheid-logo.png itself.
+
+color:
+  palette:
+    red: "#E2001A"
+    black: "#000000"
+    grey-80: "#333333"
+    grey-75: "#404040"
+    grey-50: "#808080"
+    grey-40: "#999999"
+    grey-25: "#BFBFBF"
+    white: "#FFFFFF"
+  foreground: black
+  background: white
+  primary: red
+  secondary: grey-75
+
+typography:
+  fonts:
+    - family: Arial
+      source: system
+  base:
+    family: Arial
+    line-height: 1.3
+  headings:
+    family: Arial
+    weight: bold
+    color: red
+  link:
+    color: red

@@ -1,0 +1,44 @@
+# Conclusion {#sec-conclusion}
+
+## A plan of work
+
+Your supervisor may ask you for a plan of work, for example as a Gantt chart.
+A Gantt chart needs only `{ggplot2}`:
+each task is a horizontal segment from its start date to its end date.
+
+```{r}
+#| label: fig-plan
+#| fig-cap: "A plan of work for the thesis"
+#| fig-height: 3
+plan <- data.frame(
+  stage = c("Literature", "Literature", "Data", "Data", "Writing", "Writing"),
+  task = c("Read core texts", "Write theory chapter",
+           "Collect data", "Analyse data",
+           "Write empirical chapters", "Revise and submit"),
+  start = as.Date(c("2025-03-01", "2025-06-01", "2025-09-01",
+                    "2026-01-01", "2026-04-01", "2026-10-01")),
+  end = as.Date(c("2025-08-31", "2025-10-31", "2026-02-28",
+                  "2026-06-30", "2026-11-30", "2027-02-28"))
+)
+# Show the tasks from top to bottom, and the stages, in the order of the table
+plan$task <- factor(plan$task, levels = rev(plan$task))
+plan$stage <- factor(plan$stage, levels = unique(plan$stage))
+ggplot2::ggplot(plan, ggplot2::aes(x = start, xend = end,
+                                   y = task, yend = task, colour = stage)) +
+  ggplot2::geom_segment(linewidth = 6) +
+  ggplot2::scale_colour_manual(values = unname(
+    iheiddown::iheid_palette("Centres")[1:3])) +
+  ggplot2::scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+  ggplot2::labs(x = NULL, y = NULL, colour = NULL) +
+  iheiddown::theme_iheid(grid = "X")
+```
+
+## Additional resources
+
+- [Quarto guide](https://quarto.org/docs/guide/)
+- [Quarto books](https://quarto.org/docs/books/)
+- [`{ggplot2}`](https://ggplot2.tidyverse.org/)
+- [The Institute's library guides](https://libguides.graduateinstitute.ch/)
+
+If you would like to see other examples in this template,
+please ask on the [iheiddown](https://github.com/iheid-library/iheiddown) website.

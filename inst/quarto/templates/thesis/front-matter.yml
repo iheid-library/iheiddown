@@ -1,0 +1,25 @@
+# The front matter of the thesis.
+# Write each part in Markdown, indented under its field.
+abstract: |
+  This Quarto template is for writing a thesis at the Geneva Graduate Institute.
+
+  The sample content shows how to write a thesis in Quarto:
+  text, citations, equations, figures, tables and code.
+  Congratulations for taking a step further into open, reproducible science
+  by writing your thesis with a tool that includes tables and plots
+  directly from the data they show.
+
+dedication: For you
+
+acknowledgements: |
+  This is where you normally thank your supervisor, colleagues, family and
+  friends, and the people and institutions who funded your work.
+
+  This template thanks those who developed the tools that let us write
+  plain-text, transparent and reproducible theses:
+  Leslie Lamport for LaTeX, John Gruber for Markdown,
+  John MacFarlane for Pandoc, Ross Ihaka and Robert Gentleman for R,
+  Yihui Xie for knitr and bookdown, the Quarto team at Posit,
+  and Laurenz Mädje and Martin Haug for Typst.
+  Ulrik Lyngs's `oxforddown` template, based on the work of John McManigle,
+  Sam Evans and Keith Gillow, is the basis of the LaTeX layout.

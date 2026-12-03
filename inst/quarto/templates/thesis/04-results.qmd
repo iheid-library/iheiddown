@@ -1,0 +1,48 @@
+# Results {#sec-results}
+
+## Code
+
+Code chunks run when you render the thesis.
+This template hides the code (`echo: false` in `_quarto.yml`),
+so only the results show.
+
+```{r}
+#| label: load-data
+#| echo: true
+# flights.csv is in the data folder
+flights <- read.csv("data/flights.csv")
+```
+
+The data have `r nrow(flights)` flights that left Portland in 2014.
+
+## Tables
+
+```{r}
+#| label: tbl-delays
+#| tbl-cap: "The longest arrival delay of each airline, in minutes"
+delays <- aggregate(arr_delay ~ carrier_name, data = flights, FUN = max)
+delays <- delays[order(-delays$arr_delay), ]
+names(delays) <- c("Airline", "Longest delay")
+knitr::kable(delays, row.names = FALSE)
+```
+
+## Figures
+
+```{r}
+#| label: fig-delays
+#| fig-cap: "Mean departure delay by airline"
+#| fig-height: 3.5
+means <- aggregate(dep_delay ~ carrier_name, data = flights, FUN = mean)
+library(ggplot2)
+ggplot(means, aes(x = dep_delay, y = reorder(carrier_name, dep_delay))) +
+  geom_col(fill = iheiddown::iheid_palette("IHEID")[[1]]) +
+  labs(x = "Mean departure delay (minutes)", y = NULL) +
+  iheiddown::theme_iheid(grid = "X")
+```
+
+An image file needs no code.
+Give it a caption, a label and a width:
+
+![The logo of the Institute](figures/iheid.png){#fig-logo width=50%}
+
+@fig-delays and @fig-logo are numbered for you.

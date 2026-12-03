@@ -1,0 +1,31 @@
+# Preface {.unnumbered}
+
+```{r}
+#| include: false
+# Cite the R packages that the thesis uses
+knitr::write_bib(c("base", "knitr", "ggplot2", "iheiddown"),
+                 "bib/packages.bib")
+```
+
+Welcome to the Quarto template for writing a master's thesis or a PhD
+dissertation at the Geneva Graduate Institute.
+
+You write the thesis in plain text, in Markdown, one chapter in each file.
+Quarto turns the chapters into a PDF with the layout of the Institute.
+If you use R, Python or Julia, the analysis and the text stay in the same
+files, and the figures and tables always show your newest results.
+This is reproducible research: it helps you, and it helps anyone who wants
+to check or build on your work.
+
+## How to use this template {.unnumbered}
+
+1. Edit `_quarto.yml`: your name, your department, your supervisor,
+   and the chapters of your thesis.
+2. Edit `front-matter.yml`: your abstract, dedication and acknowledgements.
+3. Write your chapters in the `.qmd` files.
+4. Click *Render* in RStudio or Positron, or run `quarto render` in a terminal.
+   The PDF goes in the `versions` folder.
+
+The thesis renders with LaTeX by default.
+`_quarto.yml` also lets you render it with Typst,
+which is fast and needs no LaTeX installation.

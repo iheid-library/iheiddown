@@ -29,6 +29,17 @@
   - Added an `ai-statement` field to all templates
   - Added the statement to the front matter of the thesis
 
+## Quarto
+
+- Added `use_quarto()`, which copies a Quarto template and its extension
+  - Added Quarto templates for the syllabus, problem set, thesis, slides, poster
+  - Added Typst formats for all PDF templates, and a LaTeX format for the thesis
+  - Added three poster layouts: `columns`, `betterland` and `betterport`
+  - Added `_brand.yml` with the colours and fonts of the 2025 visual identity
+  - Added the Quarto templates to the RStudio New Project dialog
+- Added Typst output to the `color-text.lua` filter
+- Added a vignette on moving from R Markdown to Quarto
+
 ## Thesis
 
 - Improved `thesis_pdf()` and `chapter_pdf()`
@@ -78,6 +89,7 @@
 ## Tests
 
 - Added tests that render the thesis, syllabus, problem set and poster templates
+- Added tests that render all Quarto templates, and the thesis with both engines
 - Added tests for the YAML fields that the output formats read
 - Added tests for the word counts and the bibstats functions
 - Added tests that compare the Lua filter with `ai_statement()`

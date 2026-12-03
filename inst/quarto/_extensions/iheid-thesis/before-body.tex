@@ -1,0 +1,75 @@
+%%%%% TITLE PAGES
+\begin{titlepage}
+\hspace*{-1.25cm}
+\includegraphics[width=0.4\linewidth]{$if(iheid-logo)$$iheid-logo$$else$iheid-logo.png$endif$}
+\par
+\maketitle
+\vspace*{1cm}
+$if(phd)$
+\sffamily{Thesis No. $thesisno$}
+$endif$
+\vspace*{1cm}
+
+\sffamily\textbf{Supervisor: $supervisor$}\\
+\sffamily\textbf{Second Reader: $secondreader$}
+$if(phd)$
+\\\sffamily\textbf{External Examiner: $examiner$}
+$endif$
+\vspace*{1cm}
+
+\sffamily\textbf{Geneva}\\
+\sffamily\textbf{$if(degreeyear)$$degreeyear$$else$\the\year$endif$}
+\thispagestyle{firstpages}
+\end{titlepage}
+$if(phd)$
+
+\newpage\null\thispagestyle{empty}\newpage
+
+\begin{titlepage}
+\vspace*{5cm}
+\centering\Large\sffamily\textbf{$title$}
+\vspace*{10cm}
+
+\large\raisebox{0.1em}{\textcopyright} \sffamily\textbf{$if(degreeyear)$$degreeyear$$else$\the\year$endif$} \hspace{1em} \sffamily\textbf{\MakeUppercase{$lastnames$}}
+\thispagestyle{firstpages}
+\end{titlepage}
+
+\begin{titlepage}
+\centering\sffamily{
+INSTITUT DE HAUTES ETUDES INTERNATIONALES ET DU DEVELOPPEMENT\\
+GENEVA GRADUATE INSTITUTE
+}
+\par
+\maketitle
+\vspace*{1cm}
+\sffamily{Thesis No. $thesisno$}
+\vspace*{1cm}
+
+\sffamily\textbf{Geneva}\\
+\sffamily\textbf{$if(degreeyear)$$degreeyear$$else$\the\year$endif$}
+\thispagestyle{firstpages}
+\end{titlepage}
+$if(secretariat-document)$
+
+\includepdf{$secretariat-document$}
+$endif$
+$endif$
+
+\begin{titlepage}
+\centering\sffamily{
+INSTITUT DE HAUTES ETUDES INTERNATIONALES ET DU DEVELOPPEMENT\\
+GENEVA GRADUATE INSTITUTE
+}
+\vspace*{1cm}
+\begin{center}
+\sffamily\large\textbf{RESUME / ABSTRACT}
+\vspace*{1cm}
+
+\sffamily\normalsize{$abstract$}
+\end{center}
+\thispagestyle{firstpages}
+\end{titlepage}
+
+\setcounter{page}{1}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\baselineskip}{\textbaselineskip}

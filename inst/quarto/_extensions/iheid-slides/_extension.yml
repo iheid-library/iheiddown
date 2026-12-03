@@ -1,0 +1,15 @@
+title: IHEID slides
+author: iheiddown
+version: 1.0.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    revealjs:
+      theme: [default, iheid.scss]
+      filters:
+        - ai-statement.lua
+      slide-number: c/t
+      progress: true
+      transition: none
+      center-title-slide: false
+      fig-align: center
