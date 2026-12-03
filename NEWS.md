@@ -10,17 +10,21 @@
 - Improved functions that use the file open in the editor
   - Added an error that asks for the file outside RStudio and Positron
   - rstudioapi is used only if it is installed
+- Added `SystemRequirements: Pandoc (>= 3.1.8)`
 
 ## Thesis
 
 - Improved `thesis_pdf()` and `chapter_pdf()`
   - Fixed the output file name for names with spaces or quotes
   - Fixed the error for a chapter with no `in_context:` field
+  - Fixed citations in chapters for Pandoc 3.1.8 and later
 
 ## Syllabus and problem sets
 
 - Improved `syllabus_pdf()` and `problemset_pdf()`
   - Fixed the output file name for course codes with spaces or quotes
+  - Fixed citations for Pandoc 3.1.8 and later
+    - Previously the problem set template failed with "Lonely \item"
 
 ## Bibliography
 

@@ -30,6 +30,7 @@ Authors@R:
 URL: https://github.com/iheid-library/iheiddown
 BugReports: https://github.com/iheid-library/iheiddown/issues
 Depends: R (>= 3.5.0)
+SystemRequirements: Pandoc (>= 3.1.8), and XeLaTeX for the PDF formats
 License: MIT + file LICENSE
 Imports:
     bookdown,
