@@ -184,8 +184,11 @@ Tests in `tests/testthat/` mirror the `R/` files.
   Do not add `{withr}` or other packages only for tests.
 - **Skip what needs a Suggests package** with `skip_if_not_installed()`,
   and what needs Pandoc with `skip_if_not(rmarkdown::pandoc_available("2.17"))`.
-- **Rendering.** Full renders with LaTeX run in `R/_render.R`, on CI,
-  and not in `tests/`.
+- **Rendering.** The tests that render a template use `render_template()`
+  and `skip_if_cannot_render()` from `helper-render.R`.
+  They do not run on CRAN, or where XeLaTeX or a package that the template
+  needs is not available.
+  CI also renders all templates with `R/_render.R`, in a separate job.
 
 ## Documenting
 

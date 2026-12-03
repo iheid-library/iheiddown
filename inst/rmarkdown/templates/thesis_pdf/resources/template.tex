@@ -73,6 +73,11 @@ $endif$
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
  
+% Load xcolor before the highlighting macros, which define colours.
+% Loaded later, xcolor gives an "Incompatible color definition" warning
+% for each colour. colortbl allows cells to be colored, for kableExtra.
+\usepackage{colortbl, xcolor}
+
 % UL 1 Dec 2018, fix to include code in shaded environments
 $if(highlighting-macros)$
 $highlighting-macros$
@@ -288,9 +293,6 @@ $endif$
 
 \usepackage{longtable} 
 	% Allows tables to span multiple pages (this package must be called before hyperref)
-
-\usepackage{colortbl, xcolor}
-  % Allows cells to be colored. Required by kableExtra
 
 \usepackage[font=small,labelfont=bf]{caption} 
 	% Nicer captions

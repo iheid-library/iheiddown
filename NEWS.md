@@ -35,6 +35,7 @@
   - Fixed the output file name for names with spaces or quotes
   - Fixed the error for a chapter with no `in_context:` field
   - Fixed citations in chapters for Pandoc 3.1.8 and later
+  - Fixed an "Incompatible color definition" LaTeX warning for each colour
 - Replaced the ganttrify example in the thesis template with a ggplot2 chart
 
 ## Syllabus and problem sets
@@ -43,6 +44,7 @@
   - Fixed the output file name for course codes with spaces or quotes
   - Fixed citations for Pandoc 3.1.8 and later
     - Previously the problem set template failed with "Lonely \item"
+  - Fixed undefined citation links in problem sets, which also loaded biblatex
 
 ## Bibliography
 
@@ -69,6 +71,7 @@
 
 ## Tests
 
+- Added tests that render the thesis, syllabus, problem set and poster templates
 - Added tests for the YAML fields that the output formats read
 - Added tests for the word counts and the bibstats functions
 - Added tests that compare the Lua filter with `ai_statement()`
