@@ -61,6 +61,10 @@ test_that("The Lua filter uses the place that the document gives", {
                              ":::"))
   expect_lt(which(out == "Use of generative AI"), which(out == "References."))
   out <- run_filter("ai-statement: false",
+                    body = c("Text.", "", "# References", "", "::: {#refs}",
+                             "Refs.", ":::"))
+  expect_lt(which(out == "Use of generative AI"), which(out == "References"))
+  out <- run_filter("ai-statement: false",
                     body = c("Text.", "", "# References", "", "    code"))
   expect_lt(which(out == "Use of generative AI"), which(out == "References"))
   out <- run_filter("ai-statement: false",

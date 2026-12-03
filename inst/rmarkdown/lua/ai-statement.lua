@@ -17,8 +17,9 @@ The filter puts the statement in one of three places:
   2. in the metadata fields `ai-statement-title` and `ai-statement-text`,
      if `ai-statement-placement` is `meta` (a template then prints them);
   3. at the end of the document, before the references: before a div with
-     the id `refs`, or else before the last heading if it has a references
-     title such as "References" or "Bibliography".
+     the id `refs` (and before its heading, if it has a references title
+     such as "References" or "Bibliography"), or else before the last
+     heading if it has a references title.
 
 If there is no `ai-statement` field, the filter does not change the document.
 The R function `iheiddown::ai_statement()` makes the same text.
@@ -149,6 +150,13 @@ function Pandoc(doc)
   section.content:extend(blocks)
   for i, block in ipairs(doc.blocks) do
     if block.t == "Div" and block.identifier == "refs" then
+      -- If a references heading comes just before the div,
+      -- the statement goes before that heading.
+      local previous = doc.blocks[i - 1]
+      if previous and previous.t == "Header" and
+          REFERENCE_TITLES[stringify(previous.content):lower()] then
+        i = i - 1
+      end
       doc.blocks:insert(i, section)
       return doc
     end
