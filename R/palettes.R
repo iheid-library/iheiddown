@@ -3,7 +3,7 @@
 #' Use \code{\link{iheid_palette}} to construct palettes of desired length.
 #'
 #' @export
-iheid_palettes <- list("IHEID" = c("IHEIDRed" = "#E20020",
+iheid_palettes <- list("IHEID" = c("IHEIDRed" = "#E2001A",
                                    "IHEIDBlack" = "#5c666f",
                                    "IHEIDGrey" = "#6f7072"),
                        "Centres" = c("AHCD" = "#622550",

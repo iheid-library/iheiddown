@@ -15,7 +15,7 @@ test_that("theme_iheid() title is correct", {
     ggplot2::ggtitle("Test") + ggplot2::geom_point() +
     iheiddown::theme_iheid()
   expect_identical(p$theme$plot.title$family, "sans")
-  expect_identical(unname(p$theme$plot.title$colour), "#E20020")
+  expect_identical(unname(p$theme$plot.title$colour), "#E2001A")
   expect_identical(p$theme$plot.title$size, 18)
 })
 

@@ -86,6 +86,10 @@
   - Replaced tidytext with a base R tokenizer
 - Fixed `count_words2()`, which failed on every call
 
+## Graphics
+
+- Replaced the IHEID red `#E20020` with `#E2001A`, from the 2025 visual identity
+
 ## Tests
 
 - Added tests that render the thesis, syllabus, problem set and poster templates
