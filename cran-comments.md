@@ -11,3 +11,6 @@
 
 - This is a major release (1.0.0). It reduces the hard dependencies
   from 19 packages to 5, and it needs Pandoc 3.1.8 or later.
+- The package adds 'Quarto' templates. 'Quarto' is an optional system
+  requirement: `use_quarto()` only copies files, and the tests that render
+  the templates skip on CRAN and when 'Quarto' is not installed.

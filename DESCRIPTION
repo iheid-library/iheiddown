@@ -2,10 +2,12 @@ Package: iheiddown
 Title: Templates and Tools for Geneva Graduate Institute Documents
 Description: Templates and tools for writing documents according to
     the conventions and regulations of the Geneva Graduate Institute (IHEID).
-    Output formats compile theses and thesis chapters, as drafts or for
-    examination, syllabi, problem sets, 'xaringan' presentations,
+    'Quarto' templates and extensions give theses, syllabi, problem sets,
+    'reveal.js' slides and posters, with 'Typst' or 'LaTeX'.
+    R Markdown output formats compile theses and thesis chapters, as drafts
+    or for examination, syllabi, problem sets, 'xaringan' presentations,
     and 'pagedown' posters.
-    All formats can add a statement on the use of generative AI tools,
+    All templates can add a statement on the use of generative AI tools,
     from a field in the YAML header, with a 'Pandoc' Lua filter.
     The package also offers institutional colour palettes,
     a 'ggplot2' theme, a word count for R Markdown documents,
