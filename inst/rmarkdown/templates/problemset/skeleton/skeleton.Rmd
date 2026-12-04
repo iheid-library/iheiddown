@@ -22,8 +22,9 @@ authors: Gandalf the Grey, Frodo Baggins
 # or give your own text with `ai-statement: "..."`.
 # Make sure the statement agrees with the current Institute regulations.
 # See ?iheiddown::ai_statement for all options.
+# Give the version of each tool and the month you used it.
 ai-statement:
-  tools: [Tool name (Provider)]
+  tools: ["Tool name and version (Provider, Month Year)"]
   uses: [describe each use]
 
 #####################

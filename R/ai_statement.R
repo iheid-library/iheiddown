@@ -9,12 +9,14 @@
 #' ai-statement: false          # no generative AI was used
 #' ai-statement: "Free text."   # your own statement
 #' ai-statement:
-#'   tools: [Claude (Anthropic), DeepL]
+#'   tools: ["Claude Opus 4.5 (Anthropic, May 2026)", "DeepL (DeepL SE, May 2026)"]
 #'   uses: [checking grammar, translating sources]
 #'   text: "Optional free text, which replaces the generated sentence."
 #'   title: "Optional heading"
 #' ```
 #'
+#' Give the version of each tool and the month you used it,
+#' as the Institute's rules on the use of AI in academic work ask.
 #' If the document has no `ai-statement` field, no statement is added.
 #' Make sure that the statement agrees with the current regulations of the
 #' Institute and the instructions of your supervisor or instructor.
@@ -40,7 +42,8 @@
 #'   `ai_statement_filter()` returns the path to the Lua filter.
 #' @examples
 #' ai_statement(FALSE)
-#' ai_statement(list(tools = c("Claude (Anthropic)", "DeepL"),
+#' ai_statement(list(tools = c("Claude Opus 4.5 (Anthropic, May 2026)",
+#'                             "DeepL (DeepL SE, May 2026)"),
 #'                   uses = c("checking grammar", "translating sources")))
 #' @name ai_statement
 NULL

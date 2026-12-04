@@ -26,7 +26,7 @@
   - Added the Lua filter `ai-statement.lua` for the `ai-statement` YAML field
   - Added `ai_statement()` for formats that do not use Pandoc
   - Added `ai_statement_filter()`, which returns the path to the Lua filter
-  - Added an `ai-statement` field to all templates
+  - Added an `ai-statement` field to all templates, which asks for the version of each tool and the month of use
   - Added the statement to the front matter of the thesis
 
 ## Quarto

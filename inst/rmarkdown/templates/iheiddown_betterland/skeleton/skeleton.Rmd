@@ -17,8 +17,9 @@ logoleft_name: '![](https://raw.githubusercontent.com/iheid-library/iheiddown/ma
 logoright_name: '![](https://raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png){.main-img-right}'
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
 # Write `ai-statement: false` if you used none.
+# Give the version of each tool and the month you used it.
 ai-statement:
-  tools: [Tool name (Provider)]
+  tools: ["Tool name and version (Provider, Month Year)"]
   uses: [describe each use]
 output: 
   iheiddown::iheiddown_betterland:
