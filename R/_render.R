@@ -131,6 +131,37 @@ name <- "UntitledPosterBetterport.html"
 file.rename(file.path(target_path, name), file.path(target_path,
                                                     "IHEID_poster_better_port.html"))
 
+############
+# Quarto
+############
+
+# The Quarto templates. Quarto must be on the PATH, or in QUARTO_PATH.
+quarto <- Sys.getenv("QUARTO_PATH", unset = Sys.which("quarto"))
+if (!nzchar(quarto)) stop("Install Quarto to render the Quarto templates.")
+
+# Copy a template to Quarto-<template>/ and render it there
+quarto_render <- function(template, ...) {
+  dir <- paste0("Quarto-", template)
+  iheiddown::use_quarto(template, dir, overwrite = TRUE)
+  old <- setwd(dir)
+  on.exit(setwd(old))
+  if (system2(quarto, c("render", ..., "--quiet")) != 0) {
+    stop("Quarto could not render the ", template, " template.")
+  }
+}
+
+quarto_render("syllabus", "syllabus.qmd")
+quarto_render("problemset", "problemset.qmd")
+# The thesis is a Quarto book: all chapters go to versions/thesis.pdf
+quarto_render("thesis")
+# One HTML file, with the images and scripts in it
+quarto_render("slides", "slides.qmd", "-M", "embed-resources:true")
+poster_layouts <- c("columns", "betterland", "betterport")
+for (layout in poster_layouts) {
+  quarto_render("poster", "poster.qmd", "-M", paste0("poster-layout:", layout),
+                "-o", paste0("poster-", layout, ".pdf"))
+}
+
 ################################################################################
 
 # Deploy examples on the website as well by copying them to /docs
@@ -166,6 +197,17 @@ file.copy("UntitledPosterBetterport/UntitledPosterBetterport_files",
           target_dir, recursive = TRUE, overwrite = TRUE)
 file.copy("UntitledPosterBetterport/IHEID_poster_better_port.html",
           target_dir, overwrite = TRUE)
+# Quarto
+quarto_examples <- c(
+  syllabus = "Quarto-syllabus/syllabus.pdf",
+  problemset = "Quarto-problemset/problemset.pdf",
+  thesis = "Quarto-thesis/versions/thesis.pdf",
+  slides = "Quarto-slides/slides.html",
+  file.path("Quarto-poster", paste0("poster-", poster_layouts, ".pdf"))
+)
+dir.create(file.path(target_dir, "quarto"), showWarnings = FALSE)
+stopifnot(all(file.copy(quarto_examples, file.path(target_dir, "quarto"),
+                        overwrite = TRUE)))
 
 
 # Note, the directories generated will be erased further down the GitHub
@@ -178,3 +220,4 @@ file.copy("UntitledPosterBetterport/IHEID_poster_better_port.html",
 # unlink("UntitledPoster", recursive = TRUE)
 # unlink("UntitledPosterBetterland", recursive = TRUE)
 # unlink("UntitledPosterBetterport", recursive = TRUE)
+# unlink(Sys.glob("Quarto-*"), recursive = TRUE)

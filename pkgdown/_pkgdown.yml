@@ -54,6 +54,7 @@ navbar:
     examples:
       text: Examples
       menu:
+      - text: R Markdown
       - text: Presentation
         href: sample_output/index.html
       - text: Thesis
@@ -68,6 +69,22 @@ navbar:
         href: sample_output/IHEID_poster_better_land.html
       - text: Betterposter (Portrait)
         href: sample_output/IHEID_poster_better_port.html
+      - text: ---------
+      - text: Quarto
+      - text: Slides
+        href: sample_output/quarto/slides.html
+      - text: Thesis
+        href: sample_output/quarto/thesis.pdf
+      - text: Syllabus
+        href: sample_output/quarto/syllabus.pdf
+      - text: Problem Set
+        href: sample_output/quarto/problemset.pdf
+      - text: Poster (columns)
+        href: sample_output/quarto/poster-columns.pdf
+      - text: Poster (betterland)
+        href: sample_output/quarto/poster-betterland.pdf
+      - text: Poster (betterport)
+        href: sample_output/quarto/poster-betterport.pdf
     news:
       text: News
       href: news/index.html
