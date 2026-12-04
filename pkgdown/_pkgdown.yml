@@ -73,6 +73,8 @@ navbar:
       - text: Quarto
       - text: Slides
         href: sample_output/quarto/slides.html
+      - text: Slides (PowerPoint)
+        href: sample_output/quarto/slides.pptx
       - text: Thesis
         href: sample_output/quarto/thesis.pdf
       - text: Syllabus

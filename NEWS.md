@@ -35,6 +35,7 @@
   - Added Quarto templates for the syllabus, problem set, thesis, slides, poster
   - Added Typst formats for all PDF templates, and a LaTeX format for the thesis
   - Added three poster layouts: `columns`, `betterland` and `betterport`
+  - Added the layouts of the Institute's PowerPoint template to the slides, with a PowerPoint format
   - Added `_brand.yml` with the colours and fonts of the 2025 visual identity
   - Added the Quarto templates to the RStudio New Project dialog
 - Added Typst output to the `color-text.lua` filter

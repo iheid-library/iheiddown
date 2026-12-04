@@ -1,0 +1,21 @@
+<section id="$idprefix$title-slide"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$ class="quarto-title-block">
+  <!-- The layout of the title slide of the Institute's PowerPoint template.
+       Set `title-photo` in the header to show a photo in the panel. -->
+  <div class="iheid-photo"$if(title-photo)$ style="background-image: url('$title-photo$');"$endif$></div>
+  <div class="iheid-title-box">
+    <h1 class="title">$title$</h1>
+$if(subtitle)$
+    <p class="subtitle">$subtitle$</p>
+$endif$
+$if(by-author)$
+    <p class="author">$for(by-author)$$by-author.name.literal$$sep$, $endfor$</p>
+$endif$
+$for(institute)$
+    <p class="institute">$institute$</p>
+$endfor$
+$if(date)$
+    <p class="date">$date$</p>
+$endif$
+  </div>
+  <img class="iheid-logo-square" src="_extensions/iheid-slides/iheid-logo-square.png" alt="Geneva Graduate Institute">
+</section>

@@ -14,8 +14,10 @@ use_quarto(template = names(quarto_templates), dir = ".", overwrite = FALSE)
 \item \code{"thesis"}: a master's thesis or PhD dissertation, as a Quarto book.
 It renders with LaTeX by default, with the layout of \code{\link[=thesis_pdf]{thesis_pdf()}}.
 \verb{_quarto.yml} can also render it with Typst.
-\item \code{"slides"}: slides for a talk or a class, with reveal.js.
-The slides are a web page: open it in a web browser to present.
+\item \code{"slides"}: slides for a talk or a class, with the layouts of the
+Institute's PowerPoint template. The \code{iheid-slides-revealjs} format
+makes a web page: open it in a web browser to present.
+The \code{iheid-slides-pptx} format makes a PowerPoint file.
 \item \code{"poster"}: a conference poster. The \code{poster-layout} field
 chooses one of three layouts: \code{columns}, \code{betterland} or \code{betterport}.
 }}
@@ -39,7 +41,8 @@ Render the document with the Render button in RStudio or Positron,
 or with \verb{quarto render} in a terminal.
 The PDF formats use \href{https://typst.app/docs/}{Typst}, which Quarto includes,
 so they do not need a LaTeX installation.
-The slides use \href{https://quarto.org/docs/presentations/revealjs/}{reveal.js}.
+The slides use \href{https://quarto.org/docs/presentations/revealjs/}{reveal.js},
+and can also be made as a PowerPoint file.
 
 \code{use_quarto()} needs no internet connection and no other R package.
 Quarto itself must be installed to render the document.

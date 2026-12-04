@@ -62,7 +62,9 @@ test_that("The Quarto problem set renders with Typst", {
   expect_true(file.exists(pdf))
   text <- pdf_text(pdf)
   if (!is.null(text)) {
-    expect_match(text, "Use of generative AI[^R]*References")
+    # The AI statement comes before the references. The page header can
+    # come between them, so the pattern matches any text.
+    expect_match(text, "(?s)Use of generative AI.*References", perl = TRUE)
   }
 })
 
@@ -97,14 +99,31 @@ test_that("The Quarto thesis renders with Typst", {
   expect_thesis_text(pdf)
 })
 
-test_that("The Quarto slides render with reveal.js", {
+test_that("The Quarto slides render with reveal.js and PowerPoint", {
   skip_if_no_quarto(packages = "ggplot2")
+  # The starter file has both formats, so `quarto render` makes both
   dir <- render_quarto("slides", "slides.qmd")
   html <- file.path(dir, "slides.html")
   expect_true(file.exists(html))
   text <- paste(readLines(html, warn = FALSE), collapse = "\n")
   expect_match(text, "Use of generative AI")
-  expect_match(text, "iheid-logo.png")
+  expect_match(text, "iheid-logo-square.png")
+  expect_match(text, 'class="iheid-photo"')
+
+  pptx <- file.path(dir, "slides.pptx")
+  expect_true(file.exists(pptx))
+  files <- utils::unzip(pptx, exdir = tempfile())
+  slides <- grep("ppt/slides/slide[0-9]+\\.xml$", files, value = TRUE)
+  text <- vapply(slides, function(f) paste(readLines(f, warn = FALSE),
+                                           collapse = ""), "")
+  # Each `##` heading is a slide, and the AI statement has a slide of its own
+  expect_gt(length(slides), 10)
+  expect_true(any(grepl("Use of generative AI", text) &
+                    !grepl("Citations", text)))
+  layouts <- grep("slideLayouts/slideLayout[0-9]+\\.xml$", files, value = TRUE)
+  names <- vapply(layouts, function(f) paste(readLines(f, warn = FALSE),
+                                             collapse = ""), "")
+  expect_true(any(grepl('name="Title Slide"', names)))
 })
 
 test_that("The Quarto poster renders with Typst in all layouts", {

@@ -102,7 +102,7 @@ table for all available templates:
 | Thesis | PDF (LaTeX or Typst) | PDF (LaTeX), with chapter drafts |
 | Syllabus | PDF (Typst) | PDF (LaTeX) |
 | Problem set | PDF (Typst) | PDF (LaTeX) |
-| Presentation | HTML ([reveal.js](https://quarto.org/docs/presentations/revealjs/)) | HTML ([`{xaringan}`](https://github.com/yihui/xaringan)) |
+| Presentation | HTML ([reveal.js](https://quarto.org/docs/presentations/revealjs/)) and PowerPoint, with the Institute’s layouts | HTML ([`{xaringan}`](https://github.com/yihui/xaringan)) |
 | Poster | PDF (Typst), three layouts | HTML ([`{pagedown}`](https://github.com/rstudio/pagedown)), print to PDF |
 | *Your idea* | *Open a PR!* |  |
 

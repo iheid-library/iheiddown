@@ -61,6 +61,7 @@ conventions and regulations, and a few tools that help to write them.
 | Quarto extensions: one format for each template | `inst/quarto/_extensions/iheid-<template>/` |
 | Quarto starter files that `use_quarto()` copies | `inst/quarto/templates/<template>/` |
 | The Institute's colours and fonts for Quarto | `inst/quarto/_brand.yml` |
+| The script that makes the PowerPoint reference document of the slides | `data-raw/make-pptx-reference.py` |
 | Palettes and the ggplot2 theme | `R/palettes.R`, `R/theme.R` |
 | Word counts and bibliography statistics | `R/count_words.R`, `R/bibstats.R`, `R/bibfix.R` |
 | Shared helpers, e.g. `active_file()` | `R/utils.R` |

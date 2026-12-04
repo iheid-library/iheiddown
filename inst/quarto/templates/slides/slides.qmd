@@ -4,8 +4,8 @@ subtitle: "A subtitle"
 author: "Author Name"
 institute: "Geneva Graduate Institute"
 date: today
-# The logo is in the lower-right corner of each slide
-logo: iheid-logo.png
+# A photo for the panel of the title slide (optional)
+# title-photo: photo.jpg
 # A line of text at the bottom of each slide
 footer: "Course or conference name"
 
@@ -19,7 +19,11 @@ ai-statement:
   uses: [describe each use]
 
 bibliography: packages.bib
-format: iheid-slides-revealjs
+# The slides follow the Institute's PowerPoint template.
+# `quarto render` makes both formats; the Render button makes the first.
+format:
+  iheid-slides-revealjs: default
+  iheid-slides-pptx: default
 engine: knitr
 execute:
   echo: false
@@ -43,15 +47,21 @@ Write the slide in Markdown under it.
 - Open `slides.html` in a web browser to present.
   Press `F` for full screen, `S` for speaker notes,
   and `E` to print to PDF.
+- Open `slides.pptx` to edit or present the slides in PowerPoint.
 
 ::: notes
 Speaker notes go here. Only you see them, in the speaker view.
 :::
 
-# A section {.inverse background-color="#E2001A"}
+# A chapter
 
-A `#` heading starts a section with a title slide.
-The classes give it a red background and white text.
+A `#` heading starts a chapter, with a panel on the right.
+To show a photo in the panel, write
+`# A chapter {photo="photo.jpg"}`.
+
+## A red slide {.inverse background-color="#E2001A"}
+
+These classes give a slide a red background and white text.
 
 ## Columns
 
@@ -81,9 +91,15 @@ Put text in the left column...
 - Press the right arrow to see the next item.
 :::
 
-. . .
+## A key figure
 
-Three dots on a line of their own also pause the slide.
+::: {.key-figure}
+47%
+
+A subtitle for the figure
+
+Details about the figure, and its source.
+:::
 
 ## Mathematics
 
@@ -130,3 +146,9 @@ The references are on the last slide.
 
 ::: {#refs}
 :::
+
+## Thank you {.closing}
+
+Your Name, your.name@graduateinstitute.ch
+
+![](iheid-logo.png){.closing-logo fig-alt="Geneva Graduate Institute"}

@@ -21,7 +21,7 @@ and also works with Python and Julia.
 | `syllabus` | PDF | Typst |
 | `problemset` | PDF | Typst |
 | `thesis` | PDF | LaTeX (default) or Typst |
-| `slides` | HTML | reveal.js |
+| `slides` | HTML and PowerPoint | reveal.js and Pandoc |
 | `poster` | PDF | Typst |
 
 ## Start a document
@@ -93,6 +93,26 @@ and the reference is a link.
 
 The `ai-statement` field works in the same way in both systems.
 See `?ai_statement`.
+
+## Slides
+
+The slides follow the PowerPoint template of the Institute (2025):
+
+- the title slide, with the title in a white box and the square logo;
+- a chapter slide for each `#` heading, with a panel on the right;
+- a content slide for each `##` heading;
+- a key figure, with `::: {.key-figure}`;
+- a closing slide, with `## Thank you {.closing}`.
+
+The template has a photo where these slides have a grey panel.
+To show your own photo, give `title-photo: photo.jpg` in the header,
+or a `photo` attribute on the heading: `# A chapter {photo="photo.jpg"}`.
+
+The starter file makes two formats.
+`iheid-slides-revealjs` makes a web page, and
+`iheid-slides-pptx` makes a PowerPoint file with the layouts of the template.
+In PowerPoint, you can then choose other layouts of the template,
+such as the lists and key figures, and add photos.
 
 ## The visual identity
 

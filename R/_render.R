@@ -154,7 +154,7 @@ quarto_render("syllabus", "syllabus.qmd")
 quarto_render("problemset", "problemset.qmd")
 # The thesis is a Quarto book: all chapters go to versions/thesis.pdf
 quarto_render("thesis")
-# One HTML file, with the images and scripts in it
+# One HTML file, with the images and scripts in it, and a PowerPoint file
 quarto_render("slides", "slides.qmd", "-M", "embed-resources:true")
 poster_layouts <- c("columns", "betterland", "betterport")
 for (layout in poster_layouts) {
@@ -203,6 +203,7 @@ quarto_examples <- c(
   problemset = "Quarto-problemset/problemset.pdf",
   thesis = "Quarto-thesis/versions/thesis.pdf",
   slides = "Quarto-slides/slides.html",
+  pptx = "Quarto-slides/slides.pptx",
   file.path("Quarto-poster", paste0("poster-", poster_layouts, ".pdf"))
 )
 dir.create(file.path(target_dir, "quarto"), showWarnings = FALSE)

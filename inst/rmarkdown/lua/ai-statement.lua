@@ -143,11 +143,27 @@ function Pandoc(doc)
   end
 
   -- 3. The end of the document, before the references
-  local section = pandoc.Div(
-    { pandoc.Header(1, title, pandoc.Attr("", { "unnumbered" })) },
-    pandoc.Attr("ai-statement")
-  )
-  section.content:extend(blocks)
+  local section
+  if FORMAT:match("pptx") then
+    -- PowerPoint starts a slide only at a heading outside a div,
+    -- and a level-2 heading gives a slide with a title.
+    section = pandoc.List({
+      pandoc.Header(2, title, pandoc.Attr("", { "unnumbered" })),
+      pandoc.Div(blocks, pandoc.Attr("ai-statement"))
+    })
+  else
+    local div = pandoc.Div(
+      { pandoc.Header(1, title, pandoc.Attr("", { "unnumbered" })) },
+      pandoc.Attr("ai-statement")
+    )
+    div.content:extend(blocks)
+    section = pandoc.List({ div })
+  end
+  local function insert_section(i)
+    for j, block in ipairs(section) do
+      doc.blocks:insert(i + j - 1, block)
+    end
+  end
   for i, block in ipairs(doc.blocks) do
     if block.t == "Div" and block.identifier == "refs" then
       -- If a references heading comes just before the div,
@@ -157,7 +173,7 @@ function Pandoc(doc)
           REFERENCE_TITLES[stringify(previous.content):lower()] then
         i = i - 1
       end
-      doc.blocks:insert(i, section)
+      insert_section(i)
       return doc
     end
   end
@@ -168,12 +184,12 @@ function Pandoc(doc)
     local block = doc.blocks[i]
     if block.t == "Header" then
       if REFERENCE_TITLES[stringify(block.content):lower()] then
-        doc.blocks:insert(i, section)
+        insert_section(i)
         return doc
       end
       break
     end
   end
-  doc.blocks:insert(section)
+  insert_section(#doc.blocks + 1)
   return doc
 end

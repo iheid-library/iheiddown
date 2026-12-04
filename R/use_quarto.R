@@ -47,7 +47,8 @@ quarto_templates <- list(
 #' or with `quarto render` in a terminal.
 #' The PDF formats use [Typst](https://typst.app/docs/), which Quarto includes,
 #' so they do not need a LaTeX installation.
-#' The slides use [reveal.js](https://quarto.org/docs/presentations/revealjs/).
+#' The slides use [reveal.js](https://quarto.org/docs/presentations/revealjs/),
+#' and can also be made as a PowerPoint file.
 #'
 #' `use_quarto()` needs no internet connection and no other R package.
 #' Quarto itself must be installed to render the document.
@@ -59,8 +60,10 @@ quarto_templates <- list(
 #'   - `"thesis"`: a master's thesis or PhD dissertation, as a Quarto book.
 #'     It renders with LaTeX by default, with the layout of [thesis_pdf()].
 #'     `_quarto.yml` can also render it with Typst.
-#'   - `"slides"`: slides for a talk or a class, with reveal.js.
-#'     The slides are a web page: open it in a web browser to present.
+#'   - `"slides"`: slides for a talk or a class, with the layouts of the
+#'     Institute's PowerPoint template. The `iheid-slides-revealjs` format
+#'     makes a web page: open it in a web browser to present.
+#'     The `iheid-slides-pptx` format makes a PowerPoint file.
 #'   - `"poster"`: a conference poster. The `poster-layout` field
 #'     chooses one of three layouts: `columns`, `betterland` or `betterport`.
 #' @param dir The folder to put the files in.
