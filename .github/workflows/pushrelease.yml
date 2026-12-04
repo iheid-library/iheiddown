@@ -76,7 +76,9 @@ jobs:
 
   render:
     name: Render the templates
-    runs-on: macOS-latest
+    # Not macOS: the TinyTeX biber for macOS needs macOS 27,
+    # which is newer than the macOS of the GitHub runners
+    runs-on: ubuntu-latest
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -91,6 +93,14 @@ jobs:
           pandoc-version: 'latest'
 
       - uses: r-lib/actions/setup-tinytex@v2
+
+      # The syllabus uses Arial, which Ubuntu does not have
+      - name: Install Arial
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+          sudo apt-get update
+          sudo apt-get install -y ttf-mscorefonts-installer
+          fc-cache -f
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:

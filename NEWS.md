@@ -13,7 +13,7 @@
 - Added `SystemRequirements: Pandoc (>= 3.1.8)`
 - Reduced the size of the package from 4.8 MB to 2.6 MB, with smaller vignette screenshots and without the website-only images
 - Updated the CI workflows to the current versions of the actions
-  - Added a job that renders all templates and saves the examples
+  - Added a job that renders all templates and saves the examples, on Ubuntu with Arial
   - Added PR metadata checks for the version, the title and the description
   - Dropped the installation of packages from GitHub
   - Dropped the README job, which pushed to `master`
