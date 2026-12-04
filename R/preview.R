@@ -9,6 +9,10 @@
 #' @param ... Additional arguments passed to
 #' \code{rmarkdown::\link[rmarkdown]{render}()}.
 #' @details These functions need the `{xaringan}` and `{servr}` packages.
+#'
+#' `preview_start()` is superseded, with the `{xaringan}` presentation
+#' template. For the Quarto slides of [use_quarto()], use the Render button,
+#' or `quarto preview` in a terminal, which also reloads the slides.
 #' @references xaringan
 #' @return Starts serving the current files to RStudio's Viewer pane.
 #' @export

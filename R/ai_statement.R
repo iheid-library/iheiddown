@@ -32,7 +32,7 @@
 #'   If the last heading of the document has a references title, such as
 #'   "References" or "Bibliography", the statement goes before that heading.
 #'
-#' The presentation format (`{xaringan}`) does not use Pandoc for the slides,
+#' The superseded presentation format (`{xaringan}`) does not use Pandoc for the slides,
 #' so the presentation template calls `ai_statement()` on its last slide.
 #' `ai_statement()` makes the same text as the Lua filter.
 #' @param spec The statement, in the same forms as the `ai-statement` field.

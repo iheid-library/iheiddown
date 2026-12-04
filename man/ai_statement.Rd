@@ -50,7 +50,7 @@ If the last heading of the document has a references title, such as
 "References" or "Bibliography", the statement goes before that heading.
 }
 
-The presentation format (\code{{xaringan}}) does not use Pandoc for the slides,
+The superseded presentation format (\code{{xaringan}}) does not use Pandoc for the slides,
 so the presentation template calls \code{ai_statement()} on its last slide.
 \code{ai_statement()} makes the same text as the Lua filter.
 }

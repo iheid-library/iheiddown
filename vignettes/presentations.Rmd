@@ -24,6 +24,13 @@ pkgs <- c("iheiddown", "magrittr", "ggplot2")
 lapply(pkgs, library, character.only = TRUE)
 ```
 
+> **Superseded.** The Quarto slides replace this `{xaringan}` template.
+> They follow the layouts of the Institute's PowerPoint template,
+> and they can also be made as a PowerPoint file.
+> Start them with `use_quarto("slides")`, and see the
+> [Quarto templates](quarto.html) article.
+> The `{xaringan}` template stays in `{iheiddown}`, but it gets only bug fixes.
+
 `{iheiddown}` not only allows its users to create scholarly documents but also
 provides them with a simple way to create great presentations to share the
 contents of their research effectively. This article will help you get started

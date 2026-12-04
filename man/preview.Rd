@@ -33,6 +33,10 @@ panel of your presentation. To stop the server, run \code{preview_stop()}.
 }
 \details{
 These functions need the \code{{xaringan}} and \code{{servr}} packages.
+
+\code{preview_start()} is superseded, with the \code{{xaringan}} presentation
+template. For the Quarto slides of \code{\link[=use_quarto]{use_quarto()}}, use the Render button,
+or \verb{quarto preview} in a terminal, which also reloads the slides.
 }
 \references{
 xaringan

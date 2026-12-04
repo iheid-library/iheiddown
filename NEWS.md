@@ -67,6 +67,7 @@
 
 - Fixed the `logo-iheid_white` class, whose logo file was missing
 - Replaced the web images in the presentation template with local files, and removed the tweet and GIF slides
+- Superseded the `{xaringan}` presentation template and `preview_start()` by the Quarto slides
 
 ## Posters
 

@@ -1,5 +1,6 @@
 name: Presentation
 description: >
   A template for writing presentations in the style of the
-  Geneva Graduate Institute (IHEID)
+  Geneva Graduate Institute (IHEID), with xaringan.
+  Superseded by the Quarto slides: see iheiddown::use_quarto("slides").
 create_dir: false
