@@ -24,6 +24,13 @@ pkgs <- c("iheiddown", "magrittr", "ggplot2")
 lapply(pkgs, library, character.only = TRUE)
 ```
 
+> **Quarto.** This article describes the R Markdown templates,
+> which make HTML posters to print to PDF.
+> `{iheiddown}` also has a Quarto template that makes a PDF poster directly,
+> in the same three layouts.
+> Start it with `use_quarto("poster")`, and see the
+> [Quarto templates](quarto.html) article.
+
 While `{iheiddown}`'s main aim is to assist students in writing their thesis, it
 can also be used for showcasing projects or papers at conferences with its
 poster template. This short article will walk you through the process of using

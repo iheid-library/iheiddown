@@ -42,6 +42,7 @@
 - Added Typst output to the `color-text.lua` filter
 - Added a vignette on moving from R Markdown to Quarto
 - Added examples of the Quarto templates to the website
+- Added notes on the Quarto templates to the R Markdown vignettes
 
 ## Thesis
 

@@ -24,6 +24,12 @@ pkgs <- c("iheiddown", "magrittr", "ggplot2")
 lapply(pkgs, library, character.only = TRUE)
 ```
 
+> **Quarto.** This article describes the R Markdown template.
+> `{iheiddown}` also has a Quarto template for the syllabus,
+> which needs no LaTeX installation.
+> Start it with `use_quarto("syllabus")`, and see the
+> [Quarto templates](quarto.html) article.
+
 `{iheiddown}` is not only a tool for students to write their thesis in. It can
 also be of use for teaching activities at IHEID as it harbors a great looking
 template for course syllabi. This short article will walk you through the
