@@ -1,5 +1,5 @@
 test_that("problemset_pdf() renders the problem set template", {
-  skip_if_cannot_render(packages = c("gt", "kableExtra", "modelsummary"))
+  skip_if_cannot_render(packages = c("ggplot2", "modelsummary"))
   files <- render_template("problemset", function(rmd) {
     problemset_pdf(rmd, quiet = TRUE)
   })

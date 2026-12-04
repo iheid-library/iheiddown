@@ -58,6 +58,7 @@
     - Previously the problem set template failed with "Lonely \item"
   - Fixed undefined citation links in problem sets, which also loaded biblatex
 - Updated the syllabus template for 2026--2027, without the pandemic notice
+- Updated the problem set template to use data that come with R, so it renders offline without gt or kableExtra
 
 ## Presentations
 

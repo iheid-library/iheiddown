@@ -47,7 +47,6 @@ Suggests:
     bib2df,
     DT,
     gender,
-    gt,
     kableExtra,
     knitr,
     leaflet,

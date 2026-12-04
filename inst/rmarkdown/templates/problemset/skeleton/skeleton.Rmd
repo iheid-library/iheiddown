@@ -77,37 +77,24 @@ that you can type that really easily in your RMarkdown file!
 
 The following example shows a simple way to estimate several models and
 summarize them in a clear way using the
-[`{modelsummary}`](https://vincentarelbundock.github.io/modelsummary/index.html)
+[`{modelsummary}`](https://modelsummary.com)
 package.
 
-```{r Table, echo=TRUE, fig.align='center'}
+```{r Table, echo=TRUE}
 ####################
 ## Tables Example ##
 ####################
 
-# Loading the required packages
 library(modelsummary)
-library(kableExtra)
-library(gt)
 
-#Extracting example data
-url <- "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv"
-dat <- read.csv(url)
-
-# Creating a list of the different models
+# A list of models, all estimated on data that come with R
 models <- list(
-  "OLS 1"     = lm(Donations ~ Literacy + Clergy, data = dat),
-  "Poisson 1" = glm(Donations ~ Literacy + Commerce,
-                    family = poisson,
-                    data = dat),
-  "OLS 2"     = lm(Crime_pers ~ Literacy + Clergy, data = dat),
-  "Poisson 2" = glm(Crime_pers ~ Literacy + Commerce,
-                    family = poisson,
-                    data = dat),
-  "OLS 3"     = lm(Crime_prop ~ Literacy + Clergy, data = dat)
+  "OLS 1" = lm(mpg ~ wt, data = mtcars),
+  "OLS 2" = lm(mpg ~ wt + hp, data = mtcars),
+  "Logit" = glm(am ~ wt + hp, family = binomial, data = mtcars)
 )
 
-# Creating a summary of the different models
+# A table that summarizes the models
 modelsummary(models)
 ```
 
