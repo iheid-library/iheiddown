@@ -65,7 +65,14 @@ jobs:
         if: runner.os == 'macOS'
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: Rscript -e 'covr::codecov(token = Sys.getenv("CODECOV_TOKEN"))'
+        # Codecov needs a token for a protected branch. Without the secret,
+        # the step gives a warning and does not stop the job.
+        run: |
+          if [ -z "$CODECOV_TOKEN" ]; then
+            echo "::warning::No CODECOV_TOKEN secret, so the coverage is not uploaded."
+          else
+            Rscript -e 'covr::codecov(token = Sys.getenv("CODECOV_TOKEN"))'
+          fi
 
   render:
     name: Render the templates
