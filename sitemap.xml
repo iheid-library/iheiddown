@@ -1,87 +1,35 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/404.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/CODE_OF_CONDUCT.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/LICENSE-text.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/LICENSE.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/articles/index.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/articles/poster.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/articles/presentations.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/articles/problemset.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/articles/syllabus.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/articles/thesis.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/authors.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/index.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/news/index.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/pull_request_template.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/advdate.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/bibstats.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/bookdown_profile.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/chapter_pdf.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/countwords.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/iheid_palette.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/iheid_palettes.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/index.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/posterdown_html.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/preview.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/problemset_pdf.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/syllabus_pdf.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/theme_iheid.html</loc>
-  </url>
-  <url>
-    <loc>https://jhollway.github.io/iheiddown/reference/thesis_pdf.html</loc>
-  </url>
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>https://iheid-library.github.io/iheiddown/404.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/CODE_OF_CONDUCT.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/CONTRIBUTING.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/LICENSE-text.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/LICENSE.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/articles/index.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/articles/poster.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/articles/presentations.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/articles/problemset.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/articles/quarto.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/articles/syllabus.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/articles/thesis.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/authors.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/index.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/news/index.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/advdate.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/ai_statement.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/bibstats.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/bookdown_profile.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/chapter_pdf.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/countwords.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/iheid_palette.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/iheid_palettes.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/index.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/posterdown_html.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/preview.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/problemset_pdf.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/quarto_project.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/syllabus_pdf.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/theme_iheid.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/thesis_pdf.html</loc></url>
+<url><loc>https://iheid-library.github.io/iheiddown/reference/use_quarto.html</loc></url>
 </urlset>
+

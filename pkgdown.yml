@@ -1,14 +1,14 @@
-pandoc: 2.19.2
-pkgdown: 2.0.6
+pandoc: '3.14'
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   poster: poster.html
   presentations: presentations.html
   problemset: problemset.html
+  quarto: quarto.html
   syllabus: syllabus.html
   thesis: thesis.html
-last_built: 2022-11-09T13:51Z
+last_built: 2026-12-04T10:36Z
 urls:
-  reference: https://jhollway.github.io/iheiddown/reference
-  article: https://jhollway.github.io/iheiddown/articles
-
+  reference: https://iheid-library.github.io/iheiddown/reference
+  article: https://iheid-library.github.io/iheiddown/articles
