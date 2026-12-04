@@ -9,61 +9,59 @@
 maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html#maturing)
 ![CRAN/METACRAN](https://img.shields.io/cran/v/iheiddown) ![GitHub
 release (latest by
-date)](https://img.shields.io/github/v/release/jhollway/iheiddown)
+date)](https://img.shields.io/github/v/release/iheid-library/iheiddown)
 ![GitHub Release
-Date](https://img.shields.io/github/release-date/jhollway/iheiddown)
+Date](https://img.shields.io/github/release-date/iheid-library/iheiddown)
 ![GitHub
-issues](https://img.shields.io/github/issues-raw/jhollway/iheiddown)
-<!-- [![HitCount](http://hits.dwyl.com/jhollway/iheiddown.svg)](http://hits.dwyl.com/jhollway/iheiddown) -->
+issues](https://img.shields.io/github/issues-raw/iheid-library/iheiddown)
+<!-- [![HitCount](http://hits.dwyl.com/iheid-library/iheiddown.svg)](http://hits.dwyl.com/iheid-library/iheiddown) -->
 [![Codecov test
-coverage](https://codecov.io/gh/jhollway/iheiddown/branch/main/graph/badge.svg)](https://app.codecov.io/gh/jhollway/iheiddown?branch=main)
+coverage](https://codecov.io/gh/iheid-library/iheiddown/branch/main/graph/badge.svg)](https://app.codecov.io/gh/iheid-library/iheiddown?branch=main)
 [![CodeFactor](https://www.codefactor.io/repository/github/iheid-library/iheiddown/badge/main)](https://www.codefactor.io/repository/github/iheid-library/iheiddown/overview/main)
-<!-- ![GitHub All Releases](https://img.shields.io/github/downloads/jhollway/iheiddown/total) -->
+<!-- ![GitHub All Releases](https://img.shields.io/github/downloads/iheid-library/iheiddown/total) -->
 <!-- badges: end -->
 
 ## Table of Contents
 
--   [iheiddown](#iheiddown)
-    -   [Write your dissertation](#write-your-dissertation)
-    -   [But not only !](#but-not-only-!)
-    -   [Installation](#installation)
-    -   [Quick start guide](#quick-start-guide)
-    -   [Feedback](#feedback)
+- [iheiddown](#iheiddown)
+  - [Write your dissertation](#write-your-dissertation)
+  - [But not only !](#but-not-only-!)
+  - [Installation](#installation)
+  - [Quick start guide](#quick-start-guide)
+  - [Feedback](#feedback)
 
 `{iheiddown}` is a package that provides templates for writing documents
 in styles consistent with the Geneva Graduate Institute/ Institut de
-Hautes Etudes Internationales et du Developpement (IHEID) in (R)
-markdown.
+Hautes Etudes Internationales et du Developpement (IHEID) in
+[Quarto](https://quarto.org) or R Markdown.
 
 The main use case for `{iheiddown}` is for writing a **Masters or PhD
 Dissertation at IHEID**, as it offers a user-friendly, simple, and
 straightforward way to write a well-formatted and consistent
 dissertation that weaves together argument, evidence, and
-interpretation. However, it also integrates templates for creating IHEID
-themed presentations powered by
-[`{xaringan}`](https://github.com/yihui/xaringan) as well as a template
-for IHEID course syllabi.
+interpretation. However, it also integrates templates for IHEID course
+syllabi, problem sets, presentations and conference posters.
 
 ## Write your dissertation
 
 The package is built upon the [IHEID LaTeX dissertation
-template](https://github.com/iheid-library/iheidmytex), which offers versus
-common word processors:
+template](https://github.com/iheid-library/iheidmytex), which offers
+versus common word processors:
 
--   less prone to corruption or crashing
--   more internal consistency
--   ensured consistency with the IHEID dissertation and other
-    guidelines, e.g. dedication, abstract, abbreviations, tables of
-    contents, figures, and tables
--   automatic figure and table referencing
--   automatic compilation of your references and bibliography (under
-    different styles)
--   compilation chapter-by-chapter (for sending to your supervisor) or
-    whole dissertation (for submission)
--   cross-referencing
--   smaller files
--   automatic versioning
--   and much more!
+- less prone to corruption or crashing
+- more internal consistency
+- ensured consistency with the IHEID dissertation and other guidelines,
+  e.g. dedication, abstract, abbreviations, tables of contents, figures,
+  and tables
+- automatic figure and table referencing
+- automatic compilation of your references and bibliography (under
+  different styles)
+- compilation chapter-by-chapter (for sending to your supervisor) or
+  whole dissertation (for submission)
+- cross-referencing
+- smaller files
+- automatic versioning
+- and much more!
 
 Though you may have never had problems using Word in the past, the size
 and structure of most theses tax Word’s capabilities.
@@ -99,14 +97,19 @@ website.
 Not quite done yet, there is even more! Take a look at the following
 table for all available templates:
 
-| Templates                                                       | Format                       | Status                |
-|-----------------------------------------------------------------|------------------------------|-----------------------|
-| Thesis                                                          | PDF                          | :thumbsup:            |
-| Syllabus                                                        | PDF                          | :thumbsup:            |
-| [`{xaringan}`](https://github.com/yihui/xaringan) presentations | HTML (can be printed to PDF) | :thumbsup:            |
-| Problem set                                                     | PDF                          | :thumbsup:            |
-| Posters                                                         | HTML (+ print to PDF)        | :star2: :new: :star2: |
-| *Your idea*                                                     | *Open a PR!*                 | :sparkles:            |
+| Template | Quarto | R Markdown |
+|----|----|----|
+| Thesis | PDF (LaTeX or Typst) | PDF (LaTeX), with chapter drafts |
+| Syllabus | PDF (Typst) | PDF (LaTeX) |
+| Problem set | PDF (Typst) | PDF (LaTeX) |
+| Presentation | HTML ([reveal.js](https://quarto.org/docs/presentations/revealjs/)) and PowerPoint, with the Institute’s layouts | HTML ([`{xaringan}`](https://github.com/yihui/xaringan)) |
+| Poster | PDF (Typst), three layouts | HTML ([`{pagedown}`](https://github.com/rstudio/pagedown)), print to PDF |
+| *Your idea* | *Open a PR!* |  |
+
+All templates can add a statement on the use of generative AI tools (see
+`?ai_statement`), and follow the visual identity of the Institute (March
+2025). Examples of each template are on the [package
+website](https://iheid-library.github.io/iheiddown/).
 
 ## Installation
 
@@ -115,11 +118,15 @@ table for all available templates:
 You will first need to install the following software on your
 system<sup>[2](#myfootnote2)</sup>:
 
--   [R](https://cran.r-project.org)
--   [RStudio version 1.2 or
-    higher](https://posit.co/download/rstudio-desktop#download), and
--   [LaTeX](https://www.latex-project.org/get/) or
-    [MiKTeX](https://miktex.org/howto/install-miktex/)<sup>[1](#myfootnote1)</sup>
+- [R](https://cran.r-project.org)
+- [RStudio](https://docs.posit.co/ide/user/) or
+  [Positron](https://positron.posit.co), which include Quarto, and
+- for the R Markdown PDF templates and the LaTeX format of the Quarto
+  thesis: [LaTeX](https://www.latex-project.org/get/) or
+  [MiKTeX](https://miktex.org/howto/install-miktex/)<sup>[1](#myfootnote1)</sup>
+
+The Quarto PDF templates use [Typst](https://typst.app/docs/), which
+comes with Quarto, so they do not need LaTeX.
 
 ### Installing the Stable Version
 
@@ -144,25 +151,42 @@ main version of `{iheiddown}` from Github. To do that, please install
 the `{remotes}` package from CRAN and then enter the following commands
 into the console:
 
--   For latest stable version:
-    `remotes::install_github("jhollway/iheiddown")`
--   For latest development version:
-    `remotes::install_github("jhollway/iheiddown@develop")`
+- For latest stable version:
+  `remotes::install_github("iheid-library/iheiddown")`
+- For latest development version:
+  `remotes::install_github("iheid-library/iheiddown@develop")`
 
 Alternatively, you can find the binaries for all major OSes – Windows,
 Mac, and Linux – by looking up the latest release of the package
-[here](https://github.com/iheid-library/iheiddown/releases/latest). Manually
-download the appropriate binary for your operating system, and install
-using an adapted version of the following commands:
+[here](https://github.com/iheid-library/iheiddown/releases/latest).
+Manually download the appropriate binary for your operating system, and
+install using an adapted version of the following commands:
 
--   For Windows:
-    `install.packages("~/Downloads/iheiddown_winOS.zip", repos = NULL)`
--   For Mac:
-    `install.packages("~/Downloads/iheiddown_macOS.tgz", repos = NULL)`
--   For Unix:
-    `install.packages("~/Downloads/iheiddown_linuxOS.tar.gz", repos = NULL)`
+- For Windows:
+  `install.packages("~/Downloads/iheiddown_winOS.zip", repos = NULL)`
+- For Mac:
+  `install.packages("~/Downloads/iheiddown_macOS.tgz", repos = NULL)`
+- For Unix:
+  `install.packages("~/Downloads/iheiddown_linuxOS.tar.gz", repos = NULL)`
 
 ## Quick start guide
+
+### Quarto
+
+In RStudio, choose *File* \> *New Project* \> *New Directory* \> *IHEID
+document (Quarto)*, and choose a template. In Positron, in another
+editor, or in a script, use `use_quarto()`:
+
+``` r
+iheiddown::use_quarto("thesis", dir = "my-thesis")
+```
+
+Then render the document with the *Render* button, or with
+`quarto render` in a terminal. See
+`vignette("quarto", package = "iheiddown")` for more, and for how to
+move a document from R Markdown to Quarto.
+
+### R Markdown
 
 `{iheiddown}`, among other things, sets up a thesis template that you
 can then modify for your dissertation. It’s very easy to get started!
@@ -187,18 +211,19 @@ the [package website](https://iheid-library.github.io/iheiddown/).
 
 ## Feedback
 
-Please [raise an issue](https://github.com/iheid-library/iheiddown/issues)
-for this repo if you encounter any bugs or if you have any feature
-requests. You can also vote on existing issues that you would like to
-see addressed soon. If you would like to contribute to the repo, please
-fork this repository and open a pull request when your changes are
-ready, or [get in touch with me](https://jameshollway.com) directly.
+Please [raise an
+issue](https://github.com/iheid-library/iheiddown/issues) for this repo
+if you encounter any bugs or if you have any feature requests. You can
+also vote on existing issues that you would like to see addressed soon.
+If you would like to contribute to the repo, please fork this repository
+and open a pull request when your changes are ready, or [get in touch
+with me](https://jameshollway.com) directly.
 
 <sup><a name="myfootnote1">1</a></sup> For Windows users, make sure you
 have the latest MiKTeX version installed on you computer. From the
 MiKTeX console, you should regularly check for updates as “MiKTeX user
 mode”, this will prevent issues when generating your pdf document from
-your Markdown template.  
+your Markdown template.\
 <sup><a name="myfootnote2">2</a></sup> Note that, for unclear reasons,
 Yihui Xie’s [TinyTeX](https://yihui.org/tinytex/) is causing trouble.
 Try `tinytex::uninstall_tinytex()` and install a local copy.

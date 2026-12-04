@@ -8,23 +8,27 @@
 \alias{total_pages}
 \title{Reporting bibliographic statistics}
 \usage{
-percent_female(bib_file, rmd_file, by = c("author", "publication"))
+percent_female(
+  bib_file = NULL,
+  rmd_file = NULL,
+  by = c("author", "publication")
+)
 
-mean_year(bib_file, rmd_file)
+mean_year(bib_file = NULL, rmd_file = NULL)
 
-mean_pages(bib_file, rmd_file)
+mean_pages(bib_file = NULL, rmd_file = NULL)
 
-total_pages(bib_file, rmd_file)
+total_pages(bib_file = NULL, rmd_file = NULL)
 }
 \arguments{
 \item{bib_file}{A .bib file for the project.
-If not given, the functions will search for a .bib file in the folder
-associated with the file the source editor has open.}
+If not given, the functions use the first .bib file in the folder of
+\code{rmd_file}, or else in the working directory.}
 
-\item{rmd_file}{A .rmd file
-If not given, the functions will check to see whether the
-current file open in the source editor is an .rmd file,
-and if so use that.}
+\item{rmd_file}{An .Rmd or .qmd file.
+If given, only the entries that this file cites are used.
+If not given and in RStudio or Positron, the file open in the source editor
+is used. Otherwise all of the entries in \code{bib_file} are used.}
 
 \item{by}{A string in c("author", "publication") which determines if the
 percentage of female authors is computed across all papers or the percentage
@@ -41,7 +45,8 @@ following functions/metrics:
 \details{
 \describe{
 \item{\code{percent_female()}}{Displays the percentage of authors in a
-\code{.bib} file that are female. See the \code{{gender}} package for more details.}
+\code{.bib} file that a name-based inference classifies as female.
+See the \code{{gender}} package for more details.}
 \item{\code{mean_year()}}{Displays the average year of publication of the items
 in a given \code{.bib} file.}
 \item{\code{mean_pages()}}{Displays the average number of pages of the items
@@ -49,4 +54,13 @@ in a given \code{.bib} file.}
 \item{\code{total_pages()}}{Displays the total number of pages of all items
 in a given \code{.bib} file.}
 }
+
+These functions need the \code{{bib2df}} package.
+\code{percent_female()} also needs the \code{{gender}} package.
+It sends the first names of the authors to the genderize.io API,
+which infers a gender from a first name only.
+Such an inference is often wrong, for example for names that are not
+common in Europe or North America, and for people who are not
+women or men.
+Use the result as an approximate indicator only.
 }

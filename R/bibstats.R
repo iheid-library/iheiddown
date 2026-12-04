@@ -6,7 +6,8 @@
 #' 
 #' \describe{
 #'   \item{`percent_female()`}{Displays the percentage of authors in a
-#'   `.bib` file that are female. See the `{gender}` package for more details.}
+#'   `.bib` file that a name-based inference classifies as female.
+#'   See the `{gender}` package for more details.}
 #'   \item{`mean_year()`}{Displays the average year of publication of the items
 #'   in a given `.bib` file.}
 #'   \item{`mean_pages()`}{Displays the average number of pages of the items
@@ -16,153 +17,134 @@
 #' }
 #' @name bibstats
 #' @param bib_file A .bib file for the project.
-#' If not given, the functions will search for a .bib file in the folder
-#' associated with the file the source editor has open.
-#' @param rmd_file A .rmd file
-#' If not given, the functions will check to see whether the
-#' current file open in the source editor is an .rmd file,
-#' and if so use that.
+#'   If not given, the functions use the first .bib file in the folder of
+#'   `rmd_file`, or else in the working directory.
+#' @param rmd_file An .Rmd or .qmd file.
+#'   If given, only the entries that this file cites are used.
+#'   If not given and in RStudio or Positron, the file open in the source editor
+#'   is used. Otherwise all of the entries in `bib_file` are used.
 #' @param by A string in c("author", "publication") which determines if the
 #' percentage of female authors is computed across all papers or the percentage
 #' represents the proportion of papers written by at least one woman.
-#' @importFrom bib2df bib2df
-#' @importFrom utils install.packages
+#' @details
+#'   These functions need the `{bib2df}` package.
+#'   `percent_female()` also needs the `{gender}` package.
+#'   It sends the first names of the authors to the genderize.io API,
+#'   which infers a gender from a first name only.
+#'   Such an inference is often wrong, for example for names that are not
+#'   common in Europe or North America, and for people who are not
+#'   women or men.
+#'   Use the result as an approximate indicator only.
 #' @return Prints a summary statistic (e.g. mean or proportion)
 NULL
 
 #' @rdname bibstats
 #' @export
-percent_female <- function(bib_file,
-                           rmd_file,
+percent_female <- function(bib_file = NULL, rmd_file = NULL,
                            by = c("author", "publication")) {
-  
-  if (missing(bib_file)) bib_file <- find_bib()
-  if (missing(rmd_file)) rmd_file <- rstudioapi::getSourceEditorContext()$path
-  by <- match.arg(by, c("author", "publication"))
-  # if (!requireNamespace("genderdata", quietly = TRUE)) {
-  #   if (!requireNamespace("remotes", quietly = TRUE)) {
-  #     utils::install.packages("remotes")
-  #   }
-  #   remotes::install_github("lmullen/genderdata")
-  # }
-  bib <- suppressWarnings(bib2df::bib2df(bib_file))
-  if (!missing(rmd_file)) {
-    used <- get_used_bib(bib_file, rmd_file)
-    bib <- dplyr::filter(bib, .data$BIBTEXKEY %in% used)
-  }
-  authors <- bib$AUTHOR
-  gender <- NULL
-  # Total percentage of women
+  by <- match.arg(by)
+  rlang::check_installed("gender", "to infer gender from first names.")
+  bib <- bib_entries(bib_file, rmd_file)
+  authors <- lapply(bib$AUTHOR, first_names)
   if (by == "author") {
-    authors <- unlist(authors)
-    authors <- stringr::str_remove(authors, "^.+, \\{")
-    authors <- stringr::str_remove(authors, "\\}")
-    authors <- stringr::str_remove(authors, ".*,[:blank:]")
-    authors <- stringr::str_remove(authors, "\\s.*")
-    gender <- tryCatch({
-      table(gender::gender(authors, method = "genderize")$gender)
-    },
-    message = "Rate limit for the `{gender}` R package has been reached due to the amount of download requests.
-    Please wait a few hours and try again later."
-    )
-    if (!is.null(gender)) {
-      paste0((1 - round(gender[2] / sum(gender), 2)) * 100,
-             "% female authors") 
-    }
-  } else if (by == "publication") {
-    # Percentage of papers written by at least one women
-    for (i in seq_len(length(authors))) {
-      for (j in seq_len(length(authors[[i]]))) {
-        authors[[i]][[j]] <- stringr::str_remove(authors[[i]][[j]],
-                                                 "^.+, \\{")
-        authors[[i]][[j]] <- stringr::str_remove(authors[[i]][[j]],
-                                                 "\\}")
-        authors[[i]][[j]] <- stringr::str_remove(authors[[i]][[j]],
-                                                 ".*,[:blank:]")
-      }
-    }
-    gender <- tryCatch({
-      sapply(authors, function(x)
-        any(gender::gender(x, method = "genderize")$gender == "female"))
-      },
-      message = "Rate limit for the `{gender}` R package has been reached due to the amount of download requests.
-      Please wait a few hours and try again later."
-      )
-    if (!is.null(gender)) {
-      paste0(round(sum(gender) / length(gender), 2) * 100,
-             "% female authors") 
-    }
+    gender <- lookup_gender(function() {
+      table(gender::gender(unlist(authors), method = "genderize")$gender)
+    })
+    if (is.null(gender)) return(invisible(NULL))
+    share <- sum(gender[names(gender) == "female"]) / sum(gender)
+  } else {
+    gender <- lookup_gender(function() {
+      vapply(authors, function(x)
+        any(gender::gender(x, method = "genderize")$gender == "female"),
+        logical(1))
+    })
+    if (is.null(gender)) return(invisible(NULL))
+    share <- sum(gender) / length(gender)
   }
+  paste0(round(share, 2) * 100, "% female authors")
 }
 
 #' @rdname bibstats
 #' @export
-mean_year <- function(bib_file, rmd_file) {
-  if (missing(bib_file)) bib_file <- find_bib()
-  if (missing(rmd_file)) rmd_file <- rstudioapi::getSourceEditorContext()$path
-  bib <- suppressMessages(bib2df::bib2df(bib_file))
-  if (!missing(rmd_file)) {
-    used <- get_used_bib(bib_file, rmd_file)
-    bib <- dplyr::filter(bib, .data$BIBTEXKEY %in% used)
+mean_year <- function(bib_file = NULL, rmd_file = NULL) {
+  bib <- bib_entries(bib_file, rmd_file)
+  years <- suppressWarnings(as.numeric(bib$YEAR))
+  if ("DATE" %in% names(bib)) {
+    # biblatex files can give the year in the DATE field
+    from_date <- suppressWarnings(as.numeric(substr(bib$DATE, 1, 4)))
+    years <- ifelse(is.na(years), from_date, years)
   }
-  years <- as.numeric(bib$YEAR)
-  paste0("Average date of publication: ",
-               round(mean(years, na.rm = TRUE)))
+  paste0("Average date of publication: ", round(mean(years, na.rm = TRUE)))
 }
 
 #' @rdname bibstats
 #' @export
-mean_pages <- function(bib_file, rmd_file) {
-  if (missing(bib_file)) bib_file <- find_bib()
-  if (missing(rmd_file)) rmd_file <- rstudioapi::getSourceEditorContext()$path
-  bib <- suppressMessages(bib2df::bib2df(bib_file))
-  if (!missing(rmd_file)) {
-    used <- get_used_bib(bib_file, rmd_file)
-    bib <- dplyr::filter(bib, .data$BIBTEXKEY %in% used)
-  }
-  pages <- bib$PAGES
-  pages <- na.omit(pages)
-  pages <- stringr::str_split(pages, "--")
-  pages <- lapply(pages, function(x) {
-    if (length(x) == 2) as.numeric(x[[2]]) - as.numeric(x[[1]])
-    else as.numeric(x)
-  })
-  pages <- unlist(pages)
+mean_pages <- function(bib_file = NULL, rmd_file = NULL) {
+  pages <- page_counts(bib_entries(bib_file, rmd_file))
   paste0("Average number of pages: ", round(mean(pages)))
 }
 
 #' @rdname bibstats
-#' @importFrom stats na.omit
-#' @importFrom stringr str_split str_detect
-#' @importFrom usethis ui_info
-#' @importFrom fs path_dir
 #' @export
-total_pages <- function(bib_file, rmd_file) {
-  if (missing(bib_file)) bib_file <- find_bib()
-  bib <- suppressMessages(bib2df::bib2df(bib_file))
-  if (!missing(rmd_file)) {
-    used <- get_used_bib(bib_file, rmd_file)
-    bib <- dplyr::filter(bib, .data$BIBTEXKEY %in% used)
-  }
-  pages <- bib$PAGES
-  pages <- stats::na.omit(pages)
-  pages <- stringr::str_split(pages, "--")
-  pages <- lapply(pages, function(x) {
-    if (length(x) == 2) as.numeric(x[[2]]) - as.numeric(x[[1]])
-    else as.numeric(x)
-  })
-  pages <- unlist(pages)
+total_pages <- function(bib_file = NULL, rmd_file = NULL) {
+  pages <- page_counts(bib_entries(bib_file, rmd_file))
   paste0("Total number of pages: ", round(sum(pages)))
 }
 
-find_bib <- function() {
-  path <- rstudioapi::getSourceEditorContext()$path
-  dir <- fs::path_dir(path)
-  files <- list.files(dir)
-  if (length(files[stringr::str_detect(files, ".bib")][[1]]) < 1)
-    stop("No bibliography found for current document. Please specify one.")
-  bib <- files[stringr::str_detect(files, ".bib")][[1]]
-  bib_file <- paste0(dir, "/", bib)
-  usethis::ui_info("Found .bib file `{bib}`")
-  bib_file
+# Helper function that reads the .bib file and keeps only the entries that
+# the R Markdown or Quarto file cites
+bib_entries <- function(bib_file = NULL, rmd_file = NULL) {
+  if (is.null(rmd_file)) rmd_file <- active_file(required = FALSE)
+  if (is.null(bib_file)) {
+    bib_file <- find_bib(if (is.null(rmd_file)) "." else dirname(rmd_file))
+  }
+  rlang::check_installed("bib2df", "to read .bib files.")
+  bib <- suppressMessages(suppressWarnings(bib2df::bib2df(bib_file)))
+  if (!is.null(rmd_file)) {
+    bib <- bib[bib$BIBTEXKEY %in% get_used_bib(rmd_file), , drop = FALSE]
+  }
+  bib
+}
+
+# Helper function that returns the number of pages of each entry
+page_counts <- function(bib) {
+  pages <- bib$PAGES[!is.na(bib$PAGES)]
+  pages <- strsplit(pages, "\\s*(-+|\u2013|\u2014)\\s*")
+  vapply(pages, function(x) {
+    x <- suppressWarnings(as.numeric(x))
+    if (length(x) == 2) x[[2]] - x[[1]] else x[[1]]
+  }, numeric(1))
+}
+
+# Helper function that returns the first name of each author in
+# "Last, First" or "First Last" form. Braces from the .bib file are removed.
+first_names <- function(authors) {
+  authors <- gsub("[{}]", "", authors)
+  authors <- ifelse(grepl(",", authors), sub("^[^,]*,\\s*", "", authors),
+                    authors)
+  sub("\\s.*$", "", trimws(authors))
+}
+
+find_bib <- function(dir = ".") {
+  bibs <- list.files(dir, pattern = "\\.bib$")
+  if (length(bibs) < 1) {
+    cli::cli_abort(c("No {.file .bib} file found in {.path {dir}}.",
+                     "i" = "Please give {.arg bib_file}."))
+  }
+  bib <- bibs[[1]]
+  cli::cli_inform(c("i" = "Using {.file {bib}}."))
+  file.path(dir, bib)
+}
+
+# Helper function that runs a lookup with the `{gender}` package.
+# It returns NULL with a warning if the lookup fails,
+# for example when the genderize.io API rate limit is reached.
+lookup_gender <- function(lookup) {
+  tryCatch(lookup(), error = function(e) {
+    cli::cli_warn(c("The {.pkg gender} lookup failed: {conditionMessage(e)}",
+                    "i" = paste("The genderize.io API has a rate limit.",
+                                "If you reached the limit,",
+                                "please wait a few hours and try again.")))
+    NULL
+  })
 }

@@ -1,0 +1,131 @@
+---
+####################
+## Metadata       ##
+####################
+title: |
+  Transfiguration
+code: MINT001
+credits: 12
+year: 2026--2027
+semester: Fall
+program: |
+  Master of International Ring-bearers \
+  Master of the International Fellowship of the Ring
+# This is the YAML (YAML Ain't Markup Language) header that includes 
+# metadata used to produce the document. 
+# Be careful with spacing in this header!
+# Two spaces at the start of the line create indentation,
+# which embeds the parameter in a hierarchy.
+
+####################
+## Professor      ##
+####################
+prof: Gandalf the Grey
+prof-email: gandalf.thegrey@graduateinstitute.ch
+location: Maison de la paix, Room S8
+prof-office-hours: "[Fridays, 17--19](https://bit.ly/goog.ly)"
+
+####################
+## Assistant      ##
+####################
+ta: Frodo Baggins
+ta-email: frodo.baggins@graduateinstitute.ch
+ta-office-hours: By appointment
+
+####################
+## Course         ##
+####################
+description: |
+  This course teaches everything you ever wanted
+  to know about the Fellowship of the Ring. You will learn
+  how to melt rings in volcanoes, evade Nazgûls, and not to trust Saruman.
+aims: |
+  This course has two main purposes.
+  First, it provides a deeper understanding of resisting the Power of the Ring.
+  Second, it applies these insights through practical exercises.
+structure: |
+  The course meets once a week for a two-hour seminar.
+  Each session starts with a short lecture, followed by a discussion
+  of the required readings.
+materials: |
+  There is no required textbook for this course.
+  All materials can be found on Moodle.
+evaluation: |
+  Evaluation is by a combination of participation, term papers, and exam.
+  
+  **Participation (10%)**: This is about participation.
+  
+  **Papers (40%)**: This is about the term papers.
+  
+  **Exam (50%)**: This is about the exam.
+policies: |
+  *Auditing* is possible. Please contact me.
+  
+  *Grading* is according to the Swiss 1-6 scale.
+  
+  *Plagiarism* is not tolerated at the Graduate Institute. 
+  If you are unsure, please contact the TA.
+bibimport: |
+  Are you using a bibliography manager like Zotero or Mendeley to manage your
+  PDFs?
+  [Click here](https://raw.githubusercontent.com/iheid-library/iheiddown/main/inst/rmarkdown/templates/syllabus/skeleton/references.bib) to get the `.bib` file of this course to
+  import it into your software of choice!
+
+#####################
+## Generative AI   ##
+#####################
+# State whether and how students may use generative AI tools in this course.
+# Make sure the policy agrees with the current Institute regulations.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  title: Use of generative AI in this course
+  text: |
+    State here whether and how students may use generative AI tools
+    in this course, and how they must declare any use in their work.
+
+#####################
+## Bibliography    ##
+#####################
+bibliography: references.bib
+csl: geneva-syllabus.csl
+
+#####################
+## Output Options  ##
+#####################
+format: iheid-syllabus-typst
+# Set to false to remove the note that the syllabus is subject to change
+draft: true
+---
+
+```{r}
+#| echo: false
+startdate <- as.Date("2026-09-14")
+```
+
+## `r iheiddown::advdate(startdate, 1)`: Inheriting a Ring
+
+Inheriting a ring can lead to a great adventure!
+
+*Required readings*
+
+@Darwin1859
+
+[*Additional readings*]{color="gray"}
+
+[@iheiddown2020]{color="gray"}
+
+{{< pagebreak >}}
+
+##  `r iheiddown::advdate(startdate, 2)`: Escaping the Shire
+
+*Required readings*
+
+@Satchell2009
+
+##  `r iheiddown::advdate(startdate, 3)`: Fleeing from the Nazgûl
+
+##  `r iheiddown::advdate(startdate, 4)`: Meeting Strider
+
+##  `r iheiddown::advdate(startdate, 5)`: Arrival in Rivendell
+
+##  `r iheiddown::advdate(startdate, 6)`: On the road to Mordor

@@ -17,3 +17,6 @@
 ^Meta$
 ^\.positai$
 ^\.claude$
+^data-raw$
+^man/figures/OpenGraphImage\.png$
+^inst/iheiddown\.png$

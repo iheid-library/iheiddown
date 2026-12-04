@@ -1,0 +1,154 @@
+---
+title: "The Title of the Talk"
+subtitle: "A subtitle"
+author: "Author Name"
+institute: "Geneva Graduate Institute"
+date: today
+# A photo for the panel of the title slide (optional)
+# title-photo: photo.jpg
+# A line of text at the bottom of each slide
+footer: "Course or conference name"
+
+# Say whether and how you used generative AI tools, as the Institute's
+# Rules and Good Practices ask. Give the name and version of each tool,
+# and when you used it. Write `ai-statement: false` if you used none.
+# The statement is on the slide before the references.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  tools: ["Tool name and version (Provider, Month Year)"]
+  uses: [describe each use]
+
+bibliography: packages.bib
+# The slides follow the Institute's PowerPoint template.
+# `quarto render` makes both formats; the Render button makes the first.
+format:
+  iheid-slides-revealjs: default
+  iheid-slides-pptx: default
+engine: knitr
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+knitr::write_bib(c("iheiddown", "knitr", "ggplot2"), "packages.bib")
+ggplot2::theme_set(iheiddown::theme_iheid())
+```
+
+## Slides with Quarto
+
+Each `##` heading starts a new slide.
+Write the slide in Markdown under it.
+
+- Render the slides with the *Render* button in RStudio or Positron,
+  or with `quarto render slides.qmd` in a terminal.
+- Open `slides.html` in a web browser to present.
+  Press `F` for full screen, `S` for speaker notes,
+  and `E` to print to PDF.
+- Open `slides.pptx` to edit or present the slides in PowerPoint.
+
+::: notes
+Speaker notes go here. Only you see them, in the speaker view.
+:::
+
+# A chapter
+
+A `#` heading starts a chapter, with a panel on the right.
+To show a photo in the panel, write
+`# A chapter {photo="photo.jpg"}`.
+
+## A red slide {.inverse background-color="#E2001A"}
+
+These classes give a slide a red background and white text.
+
+## Columns
+
+:::: {.columns}
+
+::: {.column width="50%"}
+Put text in the left column...
+
+- one
+- two
+- three
+:::
+
+::: {.column width="50%"}
+...and an image in the right column.
+
+![](iheid-logo.png){width="80%"}
+:::
+
+::::
+
+## Step by step
+
+::: {.incremental .highlight-last}
+- An incremental list shows one item at a time.
+- The class `highlight-last` makes the newest item red.
+- Press the right arrow to see the next item.
+:::
+
+## A key figure
+
+::: {.key-figure}
+47%
+
+A subtitle for the figure
+
+Details about the figure, and its source.
+:::
+
+## Mathematics
+
+Write mathematics in LaTeX syntax between dollar signs:
+
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+$$
+
+## A figure
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+library(ggplot2)
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point(colour = "#E2001A", size = 3) +
+  labs(x = "Weight (tons)", y = "Fuel efficiency (mpg)")
+```
+
+## A table
+
+```{r}
+#| echo: true
+knitr::kable(head(mtcars[1:4], 5))
+```
+
+## Quotes and callouts
+
+> Write a quotation with `>` at the start of the line.
+
+::: {.callout-tip}
+## A tip
+A callout draws attention to an important point.
+:::
+
+## Citations
+
+Cite with `@` and the key of the source:
+these slides use `{iheiddown}` [@R-iheiddown] and `{ggplot2}` [@R-ggplot2].
+The references are on the last slide.
+
+## References
+
+::: {#refs}
+:::
+
+## Thank you {.closing}
+
+Your Name, your.name@graduateinstitute.ch
+
+![](iheid-logo.png){.closing-logo fig-alt="Geneva Graduate Institute"}

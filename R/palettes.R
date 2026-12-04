@@ -2,19 +2,30 @@
 #'
 #' Use \code{\link{iheid_palette}} to construct palettes of desired length.
 #'
+#' The `IHEID` and `Centres` colours come from the visual identity
+#' of the Institute (March 2025). `IHEIDRed` is the institutional red.
+#' `IHEIDBlack` and `IHEIDGrey` are 80% and 50% tints of black,
+#' the secondary colour for text.
+#' The `Centres` colours are for the logos of the research centres.
+#' `CIES` is the colour of the former Centre for International
+#' Environmental Studies, which the Hoffmann Centre (`HCGS`) replaced.
+#'
 #' @export
-iheid_palettes <- list("IHEID" = c("IHEIDRed" = "#E20020",
-                                   "IHEIDBlack" = "#5c666f",
-                                   "IHEIDGrey" = "#6f7072"),
-                       "Centres" = c("AHCD" = "#622550",
-                                     "CFFD" = "#0094D8",
-                                     "CIES" = "#268D2B",
-                                     "CTEI" = "#008F92",
-                                     "CGEN" = "#820C2B",
-                                     "CCDP" = "#3E2682",
-                                     "GLGC" = "#006564",
-                                     "GLHC" = "#A8086E",
-                                     "GLMC" = "#006EAA"),
+iheid_palettes <- list("IHEID" = c("IHEIDRed" = "#E2001A",
+                                   "IHEIDBlack" = "#333333",
+                                   "IHEIDGrey" = "#808080"),
+                       "Centres" = c("AHCD" = "#844073",
+                                     "CFFD" = "#7398C9",
+                                     "CIES" = "#8ABC8E",
+                                     "CTEI" = "#64A499",
+                                     "CGEN" = "#783D4E",
+                                     "CCDP" = "#455081",
+                                     "GLGC" = "#4B7673",
+                                     "GLHC" = "#645180",
+                                     "GLMC" = "#477CA0",
+                                     "HCGS" = "#53805E",
+                                     "CDHM" = "#F18532",
+                                     "NORRAG" = "#8ACCC7"),
                        "SDGs" = c("NoPoverty" = "#e5243b",
                                   "ZeroHunger" = "#DDA63A",
                                   "GoodHealth" = "#4C9F38",

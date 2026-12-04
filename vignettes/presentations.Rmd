@@ -24,6 +24,13 @@ pkgs <- c("iheiddown", "magrittr", "ggplot2")
 lapply(pkgs, library, character.only = TRUE)
 ```
 
+> **Superseded.** The Quarto slides replace this `{xaringan}` template.
+> They follow the layouts of the Institute's PowerPoint template,
+> and they can also be made as a PowerPoint file.
+> Start them with `use_quarto("slides")`, and see the
+> [Quarto templates](quarto.html) article.
+> The `{xaringan}` template stays in `{iheiddown}`, but it gets only bug fixes.
+
 `{iheiddown}` not only allows its users to create scholarly documents but also
 provides them with a simple way to create great presentations to share the
 contents of their research effectively. This article will help you get started
@@ -35,7 +42,7 @@ The presentation theme is based on Yihui Xie's excellent
 [`{xaringan}`](https://github.com/yihui/xaringan) package. Hence the first thing
 to do is to install the necessary components as well as `{iheiddown}` itself.
 Note that we can also install the latest version of the package from GitHub
-directly by using `remotes::install_github("jhollway/iheiddown")`.
+directly by using `remotes::install_github("iheid-library/iheiddown")`.
 
 ```{r, eval = F, echo = T}
 # Install the required packages
@@ -59,7 +66,7 @@ settled on `{xaringan}`to develop our presentation template for.
 
 If you want to know more about `{xaringan}` and other presentation packages for
 R, check out
-[this excellent book](https://yihui.org/rmarkdown/xaringan.html).
+[this excellent book](https://pkg.yihui.org/rmarkdown-book/xaringan).
 
 ## Create your first presentation
 
@@ -287,9 +294,9 @@ There are two main ways to print slides.
 ### A non-exhaustive list of additional readings and extensions 
 
 - Readings
-  - [`{Xaringan}` documentation](https://yihui.org/rmarkdown/xaringan.html)
+  - [`{Xaringan}` documentation](https://pkg.yihui.org/rmarkdown-book/xaringan)
   - [Markdown cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
-  - [R Markdown: The Definitive Guide](https://yihui.org/rmarkdown/)
+  - [R Markdown: The Definitive Guide](https://pkg.yihui.org/rmarkdown-book/)
   - [Garrick Aden-Buie's website](https://www.garrickadenbuie.com/)
 - Extensions
   - [`{xaringanExtra}`](https://github.com/gadenbuie/xaringanExtra)

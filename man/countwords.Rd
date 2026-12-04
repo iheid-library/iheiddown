@@ -11,15 +11,28 @@ count_words(file)
 count_words2(file)
 }
 \arguments{
-\item{file}{A path to a .Rmd file}
+\item{file}{A path to a .Rmd file (for \code{count_words()}) or to a .pdf file
+(for \code{count_words2()}).
+If missing and in RStudio, the file open in the source editor is used.
+For \code{count_words2()}, the PDF with the same name as that file is used.}
 }
 \value{
 A scalar representing the number of words in the document.
 }
 \description{
-This function takes a path to a .Rmd file and returns a word count.
-For best results each sentence should start on a new line.
-Inline code chunks should also start on a new line.
+\code{count_words()} takes a path to a .Rmd file and returns a word count
+of its prose.
+It does not count the YAML front matter, code chunks, inline R code,
+or HTML comments.
+\code{count_words2()} takes a path to a rendered PDF file and returns
+a word count of all of the text in the PDF.
+}
+\details{
+A word is a sequence of letters, digits or underscores.
+Apostrophes, periods and colons inside a word do not split the word,
+so "don't", "e.g." and "3.14" are each one word.
+Hyphens split words, so "long-form" is two words.
+\code{count_words2()} needs the \code{{pdftools}} package.
 }
 \examples{
 rmarkdown::draft(file = "test", template = "html_vignette",

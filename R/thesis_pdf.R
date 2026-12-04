@@ -15,24 +15,25 @@
 #' @export
 thesis_pdf <- function(input = ".", ...) {
   options(bookdown.render.file_scope = FALSE)
-  author <- readLines(input)
-  author <- author[grepl("^lastnames:", author)]
-  author <- strsplit(author, " ")[[1]][2]
+  if (dir.exists(input)) input <- file.path(input, "index.Rmd")
+  author <- yaml_field(input, "lastnames")
   bookdown::render_book(...,
                         output_file =
                           paste0("Thesis_",
                                  author,
                                  "_",
                                  Sys.Date()),
-                        output_format = bookdown::pdf_book(
+                        output_format = add_lua_filters(bookdown::pdf_book(
                           latex_engine = "xelatex",
+                          pandoc_args = c("--metadata",
+                                          "ai-statement-placement=meta"),
                           template = system.file("rmarkdown",
                                                  "templates",
                                                  "thesis_pdf",
                                                  "resources",
                                                  "template.tex",
                                                  package = "iheiddown"),
-                          citation_package = "biblatex"))
+                          citation_package = "biblatex")))
   file.remove(c(list.files(pattern = ".*.maf", recursive = TRUE),
                 list.files(pattern = ".*.mtc", recursive = TRUE)))
 }
@@ -47,7 +48,6 @@ thesis_pdf <- function(input = ".", ...) {
 #' .Rmd document
 #' @importFrom bookdown preview_chapter
 #' @importFrom rmarkdown pdf_document
-#' @import crayon
 #' @return A modified \code{pdf_document} based on the IHEID Thesis LaTeX
 #'   template
 #' @examples
@@ -56,20 +56,13 @@ thesis_pdf <- function(input = ".", ...) {
 #' }
 #' @export
 chapter_pdf <- function(input, ...) {
-  # Extract metadata to check whether to knit in context or not.
-  in_context <- readLines(input)
-  in_context <- in_context[grepl("^in_context:", in_context)]
-  in_context <- strsplit(in_context, " ")[[1]][2]
+  # Extract metadata to name output file without running into annoying
+  # bookdown error, and to check whether to knit in context or not.
+  author <- yaml_field(input, "author")
+  chapter <- yaml_field(input, "chapter")
+  in_context <- isTRUE(rmarkdown::yaml_front_matter(input)$in_context)
   if (in_context) {
-    # Extract metadata to name output file without running into annoying
-    # bookdown error
-    author <- readLines(input)
-    author <- author[grepl("^author:", author)]
-    author <- strsplit(author, " ")[[1]][2]
-    chapter <- readLines(input)
-    chapter <- chapter[grepl("^chapter:", chapter)]
-    chapter <- strsplit(chapter, " ")[[1]][2]
-    message("In-context rendering")
+    cli::cli_inform(c("i" = "In-context rendering"))
     #Render chapter
     bookdown::preview_chapter(input = input, ...,
                               output_file =
@@ -78,7 +71,7 @@ chapter_pdf <- function(input, ...) {
                                        "Chapter_",
                                        chapter, "_",
                                        Sys.Date()),
-                              output_format =
+                              output_format = add_lua_filters(
                                 rmarkdown::pdf_document(
                                   latex_engine = "xelatex",
                                   template =
@@ -87,19 +80,11 @@ chapter_pdf <- function(input, ...) {
                                                 "chapter_pdf",
                                                 "resources",
                                                 "template.tex",
-                                                package = "iheiddown")))
+                                                package = "iheiddown"))))
     file.remove(c(list.files(pattern = ".*.maf", recursive = TRUE),
                   list.files(pattern = ".*.mtc", recursive = TRUE)))
   } else {
-    # Extract metadata to name output file without running into annoying
-    # bookdown error
-    author <- readLines(input)
-    author <- author[grepl("^author:", author)]
-    author <- strsplit(author, " ")[[1]][2]
-    chapter <- readLines(input)
-    chapter <- chapter[grepl("^chapter:", chapter)]
-    chapter <- strsplit(chapter, " ")[[1]][2]
-    message("Out of context rendering")
+    cli::cli_inform(c("i" = "Out of context rendering"))
     #Render chapter
     rmarkdown::render(input, ...,
                       output_file = paste0("versions/",
@@ -108,7 +93,7 @@ chapter_pdf <- function(input, ...) {
                                            chapter,
                                            "_",
                                            Sys.Date()),
-                      output_format =
+                      output_format = add_lua_filters(
                         rmarkdown::pdf_document(latex_engine = "xelatex",
                                                 template =
                                                   system.file("rmarkdown",
@@ -117,6 +102,19 @@ chapter_pdf <- function(input, ...) {
                                                               "resources",
                                                               "template.tex",
                                                               package =
-                                                                "iheiddown")))
+                                                                "iheiddown"))))
   }
+}
+
+# Helper function that reads one field from the YAML front matter of a file.
+# The value is made safe for use in a file name: spaces and other
+# characters that are not letters, digits, "-" or "_" become "_".
+yaml_field <- function(input, field) {
+  value <- rmarkdown::yaml_front_matter(input)[[field]]
+  if (is.null(value) || length(value) == 0) {
+    stop("The YAML header of '", input, "' has no `", field, ":` field.",
+         call. = FALSE)
+  }
+  value <- trimws(paste(value, collapse = " "))
+  gsub("[^[:alnum:]_-]+", "_", value)
 }

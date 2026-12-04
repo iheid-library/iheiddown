@@ -1,4 +1,4 @@
--- A function to color text in HTML and Latex outputs.
+-- A function to color text in HTML, LaTeX and Typst outputs.
 -- Source: https://yihui.org/rmarkdown-cookbook/font-color.html
 Span = function(el)
   color = el.attributes['color']
@@ -26,6 +26,14 @@ Span = function(el)
       pandoc.RawInline('latex', '}')
     )
     -- returns only span content
+    return el.content
+  elseif FORMAT:match 'typst' then
+    el.attributes['color'] = nil
+    -- a colour name such as "gray", or a hex code such as "#E2001A"
+    local fill = color
+    if color:sub(1, 1) == '#' then fill = 'rgb("' .. color .. '")' end
+    table.insert(el.content, 1, pandoc.RawInline('typst', '#text(fill: ' .. fill .. ')['))
+    table.insert(el.content, pandoc.RawInline('typst', ']'))
     return el.content
   else
     -- for other format return unchanged

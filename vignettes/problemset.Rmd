@@ -24,6 +24,12 @@ pkgs <- c("iheiddown", "magrittr", "ggplot2")
 lapply(pkgs, library, character.only = TRUE)
 ```
 
+> **Quarto.** This article describes the R Markdown template.
+> `{iheiddown}` also has a Quarto template for problem sets,
+> which needs no LaTeX installation.
+> Start it with `use_quarto("problemset")`, and see the
+> [Quarto templates](quarto.html) article.
+
 While `{iheiddown}`'s main aim is to assist students in writing their thesis, it
 can also be used for shorter projects such as problem sets. This short article
 will walk you through the process of using the problem set template.
@@ -41,7 +47,7 @@ the following software:
 3. Install `{iheiddown}` by typing the following command
 `install.packages("iheiddown") ` in the R-Studio console. 
 
-Note: typing `remotes::install_github("jhollway/iheiddown")` will provide you
+Note: typing `remotes::install_github("iheid-library/iheiddown")` will provide you
 with the latest version from GitHub.
 
 ## Create your first problem set 

@@ -1,0 +1,198 @@
+/*-- scss:defaults --*/
+// Visual identity of the Geneva Graduate Institute (March 2025):
+// the institutional red for titles and links, Arial for the text.
+// The layouts follow the Institute's PowerPoint template (2025).
+$iheid-red: #E2001A;
+$iheid-grey: #404040;
+// The panel where the PowerPoint template has a photo.
+// `title-photo` in the header, or `photo` on a heading, sets a photo.
+$iheid-panel: #808080;
+
+$font-family-sans-serif: Arial, "Helvetica Neue", Helvetica, sans-serif;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-font-weight: 700;
+$presentation-heading-color: $iheid-red;
+$presentation-heading-text-transform: none;
+$body-color: $iheid-grey;
+$link-color: $iheid-red;
+$presentation-h1-font-size: 1.6em;
+$presentation-h2-font-size: 1.3em;
+
+/*-- scss:rules --*/
+// The slides are 1050 by 700 pixels. Reveal.js scales them to the screen.
+
+.reveal .progress span {
+  background: $iheid-red;
+}
+
+.reveal .slide-number {
+  color: $iheid-grey;
+  background-color: transparent;
+}
+
+// The title slide: a photo panel, the title in a white box,
+// and the square logo at the bottom left
+.reveal .slides section#title-slide {
+  height: 700px;
+  padding: 0;
+  text-align: left;
+}
+
+// The photo panels: grey, or the photo that the slide gives
+.reveal .slides section .iheid-photo {
+  position: absolute;
+  margin: 0;
+  background: $iheid-panel center / cover no-repeat;
+}
+
+#title-slide .iheid-photo {
+  top: 0;
+  left: 0;
+  width: 1050px;
+  height: 623px;
+}
+
+#title-slide .iheid-title-box {
+  position: absolute;
+  top: 280px;
+  left: 462px;
+  width: 588px;
+  min-height: 200px;
+  box-sizing: border-box;
+  padding: 24px 32px;
+  background: #FFFFFF;
+}
+
+#title-slide .title {
+  color: $iheid-red;
+  font-size: 1.3em;
+  margin: 0 0 0.4em 0;
+}
+
+#title-slide .subtitle,
+#title-slide .author,
+#title-slide .institute,
+#title-slide .date {
+  color: $iheid-grey;
+  font-size: 0.7em;
+  margin: 0.15em 0;
+}
+
+#title-slide .iheid-logo-square {
+  position: absolute;
+  top: 581px;
+  left: 95px;
+  width: 70px;
+  margin: 0;
+}
+
+// A `#` heading starts a chapter: the title and text on the left,
+// a photo panel on the right
+.reveal .slides section.title-slide.level1:not(.inverse) {
+  height: 700px;
+  text-align: left;
+}
+
+.reveal .slides section.title-slide.level1:not(.inverse) > :not(.iheid-photo) {
+  width: 650px;
+}
+
+.reveal .slides section.title-slide.level1:not(.inverse) h1 {
+  font-size: $presentation-h2-font-size;
+  margin-top: 0;
+}
+
+.reveal .slides section.title-slide.level1 .iheid-photo {
+  top: 0;
+  right: 0;
+  width: 294px;
+  height: 700px;
+}
+
+// The closing slide: `## Thank you {.closing}`. A photo panel at the top,
+// the message in red, the contact details, and the logo at the bottom right.
+.reveal .slides section.closing {
+  height: 700px;
+  padding-top: 420px;
+  box-sizing: border-box;
+}
+
+.reveal .slides section.closing .iheid-photo {
+  top: 0;
+  left: 0;
+  width: 1050px;
+  height: 392px;
+}
+
+.reveal .slides section.closing h2 {
+  font-size: 1.4em;
+}
+
+.reveal .slides section.closing p {
+  font-size: 0.75em;
+}
+
+.reveal .slides section.closing img.closing-logo,
+.reveal .slides section.closing .closing-logo img {
+  position: absolute;
+  right: 30px;
+  bottom: 35px;
+  width: 150px;
+  // Quarto stretches a lone image to fill the slide. This one keeps its size.
+  height: auto !important;
+  margin: 0;
+}
+
+// A key figure: `::: {.key-figure}`, with the figure, a subtitle and details
+.reveal .key-figure {
+  text-align: center;
+  margin-top: 1.5em;
+}
+
+.reveal .key-figure > p:first-child {
+  color: $iheid-red;
+  font-size: 2.6em;
+  font-weight: 700;
+  margin: 0;
+}
+
+.reveal .key-figure > p:nth-child(2) {
+  font-size: 1.2em;
+  margin: 0.2em 0;
+}
+
+.reveal .key-figure > p:nth-child(n + 3) {
+  font-size: 0.75em;
+}
+
+// A slide with a red background: `## Title {.inverse background-color="#E2001A"}`
+.reveal .slides section.inverse,
+.reveal .slides section.inverse h1,
+.reveal .slides section.inverse h2,
+.reveal .slides section.inverse h3,
+.reveal .slides section.inverse a {
+  color: #FFFFFF;
+}
+
+.reveal blockquote {
+  border-left: 4px solid $iheid-red;
+  box-shadow: none;
+  font-style: italic;
+}
+
+// The last item of an incremental list in red: `::: {.incremental .highlight-last}`
+.reveal .highlight-last li.current-fragment {
+  color: $iheid-red;
+}
+
+// Red bullets, as in the PowerPoint template
+.reveal ul li::marker {
+  color: $iheid-red;
+}
+
+// White text on slides with a dark background, such as the red sections
+.reveal.has-dark-background .footer,
+.reveal.has-dark-background .slide-number,
+.reveal .slides section.inverse code {
+  color: #FFFFFF;
+}

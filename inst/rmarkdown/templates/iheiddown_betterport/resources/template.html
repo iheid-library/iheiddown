@@ -44,7 +44,7 @@ Here are the required style attributes for css to make this poster work :)
 
 <!--
 IHEID colors:
-  #ed2215 IHEID red, used as default main color
+  #E2001A IHEID red, used as default main color
   #800000 Dark red used for links
 -->
 
@@ -191,7 +191,7 @@ font-weight: normal;
 background: 0;
 }
 #author {
-color:$if(author_textcol)$$author_textcol$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$$endif$;
+color:$if(author_textcol)$$author_textcol$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$$endif$;
 margin: 0;
 line-height: 85%;
 font-size: $if(author_textsize)$$author_textsize$$else$1.17em$endif$;
@@ -235,9 +235,9 @@ font-weight: bold;
       to left,
       $if(body_bgcol)$$body_bgcol$$else$#ffffff$endif$ 1%,
       $if(body_bgcol)$$body_bgcol$$else$#ffffff$endif$ 20%,
-      $if(primary_colour)$$primary_colour$$else$#ed2215$endif$75 33%,
-      $if(primary_colour)$$primary_colour$$else$#ed2215$endif$ 50%,
-      $if(primary_colour)$$primary_colour$$else$#ed2215$endif$75 66%,
+      $if(primary_colour)$$primary_colour$$else$#E2001A$endif$75 33%,
+      $if(primary_colour)$$primary_colour$$else$#E2001A$endif$ 50%,
+      $if(primary_colour)$$primary_colour$$else$#E2001A$endif$75 66%,
       $if(body_bgcol)$$body_bgcol$$else$#ffffff$endif$ 80%,
       $if(body_bgcol)$$body_bgcol$$else$#ffffff$endif$ 99%
     )
@@ -264,10 +264,10 @@ text-align: left;
 width: $if(poster_width)$$poster_width$$else$36in$endif$;
 height: calc($if(poster_height)$$poster_height$$else$48in$endif$ * $if(main_topsize)$$main_topsize$$else$0.25$endif$);
 position: absolute;
-background-color: $if(primary_colour)$$primary_colour$$else$#ed2215$endif$;
+background-color: $if(primary_colour)$$primary_colour$$else$#E2001A$endif$;
 color: $if(main_textcol)$$main_textcol$$else$#ffffff$endif$$if(main_textalpha)$$main_textalpha$$else$90$endif$;
 font-family: $if(main_fontfamily)$$main_fontfamily$$else$Special Elite$endif$;
-background-image: linear-gradient($if(primary_colour)$$primary_colour$$else$#ed2215$endif$ 50%,$if(secondary_colour)$$secondary_colour$$else$#800000$endif$);
+background-image: linear-gradient($if(primary_colour)$$primary_colour$$else$#E2001A$endif$ 50%,$if(secondary_colour)$$secondary_colour$$else$#800000$endif$);
 }
 .main strong {
 color: $if(main_textcol)$$main_textcol$$else$#ffffff$endif$;
@@ -346,8 +346,8 @@ width: $if(poster_width)$$poster_width$$else$36in$endif$;
 height: calc($if(poster_height)$$poster_height$$else$48in$endif$ * $if(main_bottomsize)$$main_bottomsize$$else$0.1$endif$);
 margin-top: calc($if(poster_height)$$poster_height$$else$48in$endif$ * $if(main_bottomsize)$(1 - $main_bottomsize$)$else$0.9$endif$);
 position: absolute;
-background-color: $if(primary_colour)$$primary_colour$$else$#ed2215$endif$;
-background-image: linear-gradient($if(secondary_colour)$$secondary_colour$$else$#800000$endif$ 10%, $if(primary_colour)$$primary_colour$$else$#ed2215$endif$);
+background-color: $if(primary_colour)$$primary_colour$$else$#E2001A$endif$;
+background-image: linear-gradient($if(secondary_colour)$$secondary_colour$$else$#800000$endif$ 10%, $if(primary_colour)$$primary_colour$$else$#E2001A$endif$);
 }
 .section {
   padding-left: $if(column_padding)$$column_padding$$else$10mm$endif$;
@@ -446,9 +446,9 @@ $body$
 <p>$for(main_findings)$$main_findings$$sep$<br><br> $endfor$</p>
 </div>
 <div class="main_bottom">
-<img id="main-img-left" src=$if(logoleft_name)$$logoleft_name$$else$$endif$>
-<img id="main-img-center" src=$if(logocenter_name)$$logocenter_name$$else$$endif$>
-<img id="main-img-right" src=$if(logoright_name)$$logoright_name$$else$$endif$>
+$if(logoleft_name)$<img id="main-img-left" src="$logoleft_name$">$endif$
+$if(logocenter_name)$<img id="main-img-center" src="$logocenter_name$">$endif$
+$if(logoright_name)$<img id="main-img-right" src="$logoright_name$">$endif$
 </div>
 </div>
 

@@ -1,0 +1,47 @@
+# Introduction {#sec-intro}
+
+This chapter shows the basics of writing in Markdown.
+Markdown is plain text with a few marks for formatting.
+If you prefer not to see the marks, use the visual editor of RStudio or
+Positron, which shows the text as it will look.
+
+## Text
+
+Write *italics* with one star or underscore on each side,
+and **bold** with two.
+Write a footnote like this.^[A footnote goes at the bottom of the page.]
+A new paragraph starts after a blank line.
+
+## Headings
+
+A line that starts with `#` is a chapter, `##` a section,
+and `###` a subsection.
+Add `{.unnumbered}` after a heading that should not have a number,
+and a label such as `{#sec-intro}` to refer to it:
+this is @sec-intro.
+
+## Lists
+
+- An item
+- Another item
+  - An item under it
+
+1. A first step
+2. A second step
+
+## Quotes
+
+> "The world is changed. I feel it in the water. I feel it in the earth.
+> I smell it in the air."
+
+## Page breaks
+
+Quarto usually breaks the pages for you.
+To start a new page, write this shortcode on a line of its own:
+
+```
+{{{< pagebreak >}}}
+```
+
+Do not use LaTeX commands such as `\newpage` in the text.
+They work with LaTeX, but not with Typst.

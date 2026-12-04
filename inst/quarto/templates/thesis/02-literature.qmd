@@ -1,0 +1,34 @@
+# Literature {#sec-literature}
+
+## Citations
+
+Keep your references in a bibliography manager such as Zotero.
+The Institute's librarians explain
+[how to use Zotero](https://libguides.graduateinstitute.ch/zotero/home).
+Export your library to the `.bib` file in the `bib` folder,
+or let Zotero do it for you with the Better BibTeX extension.
+
+Cite an entry with `@` and its key.
+Square brackets give a citation in parentheses [@Darwin1859].
+Without them, you get a citation in the text: @Darwin1859 said some smart things.
+A minus sign leaves out the name: Darwin's theory [-@Darwin1859] is brilliant.
+
+Separate several entries with semicolons
+[@iheiddown2020; @bookdown2016; @solomon2020].
+Add pages and notes in the brackets
+[see @Darwin1859, pp. 1-5; cf. @bookdown2016, chap. 2].
+
+The visual editor of RStudio makes this faster.
+Choose *Insert* > *Citation* to search your `.bib` file,
+your Zotero library, or a DOI.
+The editor adds an entry that is not yet in your `.bib` file for you.
+
+All the works you cite appear in the references at the end of the thesis.
+
+## Cross-references
+
+Give a figure, a table, an equation or a section a label,
+and refer to it with `@` and the label.
+Quarto numbers them for you, and the reference is a link.
+The labels start with `fig-`, `tbl-`, `eq-` or `sec-`:
+@fig-plan, @tbl-delays, @eq-bayes, @sec-intro.

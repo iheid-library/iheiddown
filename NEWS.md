@@ -1,3 +1,121 @@
+# iheiddown 1.0.0
+
+## Package
+
+- Reduced Imports from 19 packages to 5: bookdown, cli, ggplot2, rlang, rmarkdown
+  - Moved bib2df, gender, pagedown, pdftools, rstudioapi, servr, xaringan
+    to Suggests
+  - Dropped crayon, dplyr, fs, readr, stringr, tibble, tidytext, usethis
+- Improved messages, warnings and errors by using cli
+- Improved functions that use the file open in the editor
+  - Added an error that asks for the file outside RStudio and Positron
+  - rstudioapi is used only if it is installed
+- Added `SystemRequirements: Pandoc (>= 3.1.8)`
+- Reduced the size of the package from 4.8 MB to 2.6 MB, with smaller vignette screenshots and without the website-only images
+- Updated the CI workflows to the current versions of the actions
+  - Added a job that renders all templates and saves the examples, on Ubuntu with Arial
+  - Added PR metadata checks for the version, the title and the description
+  - Dropped the installation of packages from GitHub
+  - Dropped the README job, which pushed to `master`
+- Added `.github/CONTRIBUTING.md`
+- Updated the links to the repository and the website to `iheid-library`
+- Updated the RStudio download link in the README, which redirected
+
+## AI statements
+
+- Added statements on the use of generative AI to all output formats
+  - Added the Lua filter `ai-statement.lua` for the `ai-statement` YAML field
+  - Added `ai_statement()` for formats that do not use Pandoc
+  - Added `ai_statement_filter()`, which returns the path to the Lua filter
+  - Added an `ai-statement` field to all templates, which asks for the version of each tool and the month of use
+  - Added the statement to the front matter of the thesis
+
+## Quarto
+
+- Added `use_quarto()`, which copies a Quarto template and its extension
+  - Added Quarto templates for the syllabus, problem set, thesis, slides, poster
+  - Added Typst formats for all PDF templates, and a LaTeX format for the thesis
+  - Added three poster layouts: `columns`, `betterland` and `betterport`
+  - Added the layouts of the Institute's PowerPoint template to the slides, with a PowerPoint format
+  - Added `_brand.yml` with the colours and fonts of the 2025 visual identity
+  - Added the Quarto templates to the RStudio New Project dialog
+- Added Typst output to the `color-text.lua` filter
+- Added a vignette on moving from R Markdown to Quarto
+- Added examples of the Quarto templates to the website
+- Added notes on the Quarto templates to the R Markdown vignettes
+
+## Thesis
+
+- Improved `thesis_pdf()` and `chapter_pdf()`
+  - Fixed the output file name for names with spaces or quotes
+  - Fixed the error for a chapter with no `in_context:` field
+  - Fixed citations in chapters for Pandoc 3.1.8 and later
+  - Fixed an "Incompatible color definition" LaTeX warning for each colour
+- Replaced the ganttrify example in the thesis template with a ggplot2 chart
+- Replaced the citr section in the thesis template with the visual editor
+
+## Syllabus and problem sets
+
+- Improved `syllabus_pdf()` and `problemset_pdf()`
+  - Fixed the output file name for course codes with spaces or quotes
+  - Fixed citations for Pandoc 3.1.8 and later
+    - Previously the problem set template failed with "Lonely \item"
+  - Fixed undefined citation links in problem sets, which also loaded biblatex
+- Updated the syllabus template for 2026--2027, without the pandemic notice
+- Updated the problem set template to use data that come with R, so it renders offline without gt or kableExtra
+
+## Presentations
+
+- Fixed the `logo-iheid_white` class, whose logo file was missing
+- Replaced the web images in the presentation template with local files, and removed the tweet and GIF slides
+- Superseded the `{xaringan}` presentation template and `preview_start()` by the Quarto slides
+
+## Posters
+
+- Replaced the web logos in the poster templates with the IHEID logo that comes with the package, inside the HTML file
+- Replaced the poster red `#ed2215` with `#E2001A`
+
+## Bibliography
+
+- Improved the bibstats functions
+  - Fixed citations in brackets, e.g. `[@key]`, and many citations on a line
+  - Fixed email addresses that were counted as citations
+  - Fixed the error message when no `.bib` file is found
+  - Fixed the search for `.bib` files, which matched e.g. `notbib.txt`
+  - Added the use of all entries if no Rmd file is given or open
+- Improved `percent_female()`
+  - Fixed "attempt to apply non-function" when gender gave a message
+  - Added a warning in place of an error if the lookup fails
+  - Updated the documentation to say that the names go to genderize.io
+- Added the biblatex `date` field as a source of years in `mean_year()`
+
+## Word counts
+
+- Improved `count_words()`
+  - Fixed the first line of each section, which was not counted
+  - Fixed lines with inline R code, which were not counted
+  - Fixed HTML comments over many lines, which were counted
+  - Replaced tidytext with a base R tokenizer
+- Fixed `count_words2()`, which failed on every call
+
+## Graphics
+
+- Updated `iheid_palettes` to the 2025 visual identity
+  - Replaced the IHEID red `#E20020` with `#E2001A`
+  - Replaced the greys with the 80% and 50% tints of black, `#333333` and `#808080`
+  - Replaced the centre colours, and added `HCGS`, `CDHM` and `NORRAG`
+
+## Tests
+
+- Added tests that render the thesis, syllabus, problem set and poster templates
+- Added tests that render all Quarto templates, and the thesis with both engines
+- Added tests for the YAML fields that the output formats read
+- Added tests for the word counts and the bibstats functions
+- Added tests that compare the Lua filter with `ai_statement()`
+- Removed network calls from the bibstats tests by mocking gender
+- Updated the tests to testthat edition 3
+- Fixed the theme tests, which tested the caption twice and the y axis never
+
 # iheiddown 0.9.9
 
 ## Package updates:

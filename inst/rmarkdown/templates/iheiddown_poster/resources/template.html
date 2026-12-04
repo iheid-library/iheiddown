@@ -49,7 +49,7 @@ Base CSS stylesheet
 
 <!--
 IHEID colors:
-  #ed2215 IHEID red, used as default main color
+  #E2001A IHEID red, used as default main color
   #800000 Dark red used for links
 -->
 
@@ -77,15 +77,15 @@ padding: 0cm;
 width: $if(titlebox_borderwidth)$calc(100% - $titlebox_borderwidth$ - $titlebox_borderwidth$)$else$100%$endif$;
 height: $if(titlebox_borderwidth)$calc($if(titlebox_height)$$titlebox_height$$else$15%$endif$ - $titlebox_borderwidth$ - $titlebox_borderwidth$)$else$$if(titlebox_height)$$titlebox_height$$else$15%$endif$$endif$;
 overflow: hidden;
-background-color: $if(primary_colour)$$primary_colour$$else$#ed2215$endif$;
-border: $if(titlebox_borderwidth)$$titlebox_borderwidth$$else$0$endif$ solid $if(titlebox_bordercol)$$titlebox_bordercol$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$
+background-color: $if(primary_colour)$$primary_colour$$else$#E2001A$endif$;
+border: $if(titlebox_borderwidth)$$titlebox_borderwidth$$else$0$endif$ solid $if(titlebox_bordercol)$$titlebox_bordercol$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$
 $endif$;
 }
 .logo_left {
 float: left;
 width: 10%;
 height: 100%;
-background-color: $if(primary_colour)$$primary_colour$$else$#ed2215$endif$;
+background-color: $if(primary_colour)$$primary_colour$$else$#E2001A$endif$;
 display: flex;
 align-items: center;
 justify-content: center;
@@ -94,7 +94,7 @@ justify-content: center;
 float: right;
 width: 10%;
 height: 100%;
-background-color: $if(primary_colour)$$primary_colour$$else$#ed2215$endif$;
+background-color: $if(primary_colour)$$primary_colour$$else$#E2001A$endif$;
 display: flex;
 align-items: center;
 justify-content: center;
@@ -151,9 +151,9 @@ column-rule-width: $if(columnline_width)$$columnline_width$$else$1mm$endif$;
 -webkit-column-rule-style: $if(columnline_style)$$columnline_style$$else$dashed$endif$;
 -moz-column-rule-style: $if(columnline_style)$$columnline_style$$else$dashed$endif$;
 column-rule-style: $if(columnline_style)$$columnline_style$$else$dashed$endif$;
--webkit-column-rule-color: $if(columnline_col)$$columnline_col$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$$endif$;
--moz-column-rule-color: $if(columnline_col)$$columnline_col$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$$endif$;
-column-rule-color: $if(columnline_col)$$columnline_col$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$$endif$;
+-webkit-column-rule-color: $if(columnline_col)$$columnline_col$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$$endif$;
+-moz-column-rule-color: $if(columnline_col)$$columnline_col$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$$endif$;
+column-rule-color: $if(columnline_col)$$columnline_col$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$$endif$;
 column-gap: 1em;
 padding-left: 0.5em;
 padding-right: 0.5em;
@@ -203,8 +203,8 @@ margin-bottom: 0;
 text-align: center;
 color: $if(sectitle_textcol)$$sectitle_textcol$$else$#FFFFFF$endif$;
 font-size: $if(sectitle_textsize)$$sectitle_textsize$$else$65pt$endif$;
-border: $if(sectitle_borderwidth)$$sectitle_borderwidth$$else$2mm$endif$ solid $if(sectitle_bordercol)$$sectitle_bordercol$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$$endif$;
-background-color: $if(sectitle_bgcol)$$sectitle_bgcol$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$$endif$;
+border: $if(sectitle_borderwidth)$$sectitle_borderwidth$$else$2mm$endif$ solid $if(sectitle_bordercol)$$sectitle_bordercol$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$$endif$;
+background-color: $if(sectitle_bgcol)$$sectitle_bgcol$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$$endif$;
 border-radius: $if(sectitle_boxshape)$$sectitle_boxshape$$else$4mm 0mm$endif$;
 margin-top: 2mm;
 margin-bottom: 2mm;
@@ -331,7 +331,7 @@ $endfor$
 <!-- Left Logo  -->
 <div class="logo_left">
 $if(logoleft_name)$
-<img src=$logoleft_name$ style="width: 80%">
+<img src="$logoleft_name$" style="width: 80%">
 $endif$
 </div>
 <!-- Poster Title -->
@@ -343,7 +343,7 @@ $if(affiliation)$<h5 id="affiliation">$for(affiliation)$<sup>$affiliation.num$</
 <!-- Right Logo  -->
 <div class="logo_right">
 $if(logoright_name)$
-<img src=$logoright_name$ style="width: 80%">
+<img src="$logoright_name$" style="width: 80%">
 $endif$
 </div>
 </div>

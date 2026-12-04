@@ -1,0 +1,12 @@
+# Extra material {#sec-extra}
+
+An appendix holds material that supports the thesis but would interrupt
+the text: a codebook, interview questions, robustness checks,
+or extra tables and figures.
+
+The appendices come after the references.
+List their files under `appendices:` in `_quarto.yml`.
+Quarto numbers them A, B, C, and so on, as in @sec-extra.
+
+To show the code of the thesis, set `echo: true` in `_quarto.yml`,
+or add `#| echo: true` to a chunk.

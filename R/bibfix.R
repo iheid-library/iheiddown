@@ -23,28 +23,14 @@
 #   bib2df::df2bib(bib, bib_file)
 # }
 
-get_used_bib <- function(bib_file, rmd_file) {
-  if (missing(bib_file)) bib_file <- find_bib()
-  if (missing(rmd_file)) rmd_file <- rstudioapi::getSourceEditorContext()$path
-  bib <- suppressMessages(bib2df::bib2df(bib_file))
-  current_bibs <- readr::read_lines(rmd_file) %>%
-    tibble::as_tibble() %>%
-    remove_front_matter() %>%
-    remove_code_chunks() %>%
-    remove_inline_code() %>%
-    remove_html_comment() %>%
-    remove_bullets() %>%
-    get_biblines() %>%
-    dplyr::mutate(value = stringr::str_remove(value, "@")) %>%
-    select(value) %>%
-    as.vector()
-  current_bibs$value
-}
-
-remove_bullets <- function(x) {
-  dplyr::mutate(x, value = stringr::str_remove(value, "^-[:space:]+"))
-}
-
-get_biblines <- function(x) {
-  dplyr::filter(x, grepl("@", value))
+# Helper function that returns the citation keys used in an R Markdown file.
+# A citation key starts with "@" that does not follow a letter or digit,
+# so email addresses are not counted.
+get_used_bib <- function(rmd_file) {
+  prose <- strip_rmd(readLines(rmd_file, warn = FALSE, encoding = "UTF-8"))
+  keys <- regmatches(prose,
+                     gregexpr("(?<![\\w@])@[\\w](?:[\\w:.#$%&+?<>~/-]*[\\w])?",
+                              prose, perl = TRUE))
+  keys <- unique(sub("^@", "", unlist(keys)))
+  keys
 }

@@ -1,0 +1,28 @@
+# Method {#sec-method}
+
+## Mathematics
+
+Write mathematics in LaTeX syntax between dollar signs.
+Quarto converts it for both LaTeX and Typst.
+So `$\sum_{i=1}^N i$` gives $\sum_{i=1}^N i$.
+
+Two dollar signs on each side give an equation on its own line.
+Add a label after it to number it and refer to it, as in @eq-bayes.
+
+$$
+\pi(\theta \mid X_1 < y_1, \dots, X_n < y_n) \propto
+\pi(\theta) \prod_{i=1}^n \int_{-\infty}^{y_i}
+\exp\left(-\frac{(x - \theta)^2}{2 \sigma^2}\right) dx
+$$ {#eq-bayes}
+
+$$
+\sum_{j=1}^n (\delta\theta_j)^2 \leq \frac{\beta_i^2}{\delta_i^2 + \rho_i^2}
+\left[ 2\rho_i^2 + \frac{\delta_i^2 \beta_i^2}{\delta_i^2 + \rho_i^2} \right]
+\equiv \omega_i^2
+$$ {#eq-bound}
+
+## Results in the text
+
+Inline R code puts results in the text.
+For example, the cosine of $2 \pi$ is `r cos(2 * pi)`.
+If your data change, the text changes with them.

@@ -6,7 +6,7 @@ title: |
   Transfiguration
 code: MINT001
 credits: 12
-year: 2020--2021
+year: 2026--2027
 semester: Fall
 program: |
   Master of International Ring-bearers \
@@ -22,7 +22,7 @@ program: |
 ####################
 prof: Gandalf the Grey
 prof-email: gandalf.thegrey@graduateinstitute.ch
-location: Zoom 123-456-7890
+location: Maison de la paix, Room S8
 prof-office-hours: "[Fridays, 17--19](https://bit.ly/goog.ly)"
 
 ####################
@@ -44,8 +44,9 @@ aims: |
   First, it provides a deeper understanding of resisting the Power of the Ring.
   Second, it applies these insights through practical exercises.
 structure: |
-  Extraordinarily, due to the novel coronavirus pandemic, 
-  we will be moving this course online for the remainder of the semester.
+  The course meets once a week for a two-hour seminar.
+  Each session starts with a short lecture, followed by a discussion
+  of the required readings.
 materials: |
   There is no required textbook for this course.
   All materials can be found on Moodle.
@@ -67,8 +68,20 @@ policies: |
 bibimport: |
   Are you using a bibliography manager like Zotero or Mendeley to manage your
   PDFs?
-  [Click here](https://raw.githubusercontent.com/jhollway/iheiddown/main/inst/rmarkdown/templates/syllabus/skeleton/references.bib) to get the `.bib` file of this course to
+  [Click here](https://raw.githubusercontent.com/iheid-library/iheiddown/main/inst/rmarkdown/templates/syllabus/skeleton/references.bib) to get the `.bib` file of this course to
   import it into your software of choice!
+
+#####################
+## Generative AI   ##
+#####################
+# State whether and how students may use generative AI tools in this course.
+# Make sure the policy agrees with the current Institute regulations.
+# See ?iheiddown::ai_statement for all options.
+ai-statement:
+  title: Use of generative AI in this course
+  text: |
+    State here whether and how students may use generative AI tools
+    in this course, and how they must declare any use in their work.
 
 #####################
 ## Bibliography    ##
@@ -92,7 +105,7 @@ documentclass: article
 ---
 
 ```{r, echo = FALSE}
-startdate <- as.Date("2020-09-14")
+startdate <- as.Date("2026-09-14")
 ```
 
 ## `r advdate(startdate, 1)`: Inheriting a Ring

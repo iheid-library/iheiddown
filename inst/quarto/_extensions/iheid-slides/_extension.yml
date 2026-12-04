@@ -1,0 +1,26 @@
+title: IHEID slides
+author: iheiddown
+version: 1.0.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    revealjs:
+      theme: [default, iheid.scss]
+      template-partials:
+        - title-slide.html
+      filters:
+        - ai-statement.lua
+        - photo-panel.lua
+      slide-number: c/t
+      progress: true
+      transition: none
+      center-title-slide: false
+      fig-align: center
+    # PowerPoint, with the layouts of the Institute's presentation template
+    pptx:
+      reference-doc: iheid-reference.pptx
+      # Each `##` heading starts a slide, as in the reveal.js slides
+      slide-level: 2
+      filters:
+        - ai-statement.lua
+      fig-align: center

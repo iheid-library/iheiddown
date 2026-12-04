@@ -1,19 +1,14 @@
-# Testing that the thesis rendering works
-# 
-# Still need to install miktex or some stuff on all runners before running these
-# tests
-# test_that("thesis_pdf() works", {
-#   # Setup
-#   rmarkdown::draft(file = paste0(test_path(), "/00-Example"), template = "thesis",
-#                    package = "iheiddown", create_dir = TRUE, edit = FALSE)
-#   setwd(paste0(test_path(), "/00-Example"))
-#   file.rename("00-Example.Rmd", "index.Rmd")
-#   iheiddown::thesis_pdf("index.Rmd")
-#   iheiddown::chapter_pdf("01-introduction.Rmd")
-#   # Test
-#   expect_true(file.exists(paste0("versions/Thesis_Name_", Sys.Date(), ".pdf")))
-#   expect_true(file.exists(paste0("versions/Author_Chapter_1_", Sys.Date(), ".pdf")))
-#   # Clean
-#   setwd("../../..")
-#   unlink(paste0(test_path(), "/00-Example"), recursive = TRUE)
-# })
+test_that("thesis_pdf() and chapter_pdf() render the thesis template", {
+  skip_if_cannot_render(packages = "dplyr")
+  files <- render_template("thesis", function(rmd) {
+    file.rename(rmd, "index.Rmd")
+    thesis_pdf("index.Rmd", quiet = TRUE)
+    chapter_pdf("01-introduction.Rmd", quiet = TRUE)
+  })
+  thesis <- grep("versions/Thesis_.*\\.pdf$", files, value = TRUE)
+  chapter <- grep("versions/.*_Chapter_1_.*\\.pdf$", files, value = TRUE)
+  expect_length(thesis, 1)
+  expect_length(chapter, 1)
+  text <- pdf_text(thesis)
+  if (!is.null(text)) expect_match(text, "Use of generative AI")
+})

@@ -19,9 +19,7 @@
 #'     # Replace with whatever the name of this file is, e.g. "MINT001.Rmd"
 #' }
 syllabus_pdf <- function(input, ...) {
-  code <- readLines(input)
-  code <- code[grepl("^code:", code)]
-  code <- strsplit(code, " ")[[1]][2]
+  code <- yaml_field(input, "code")
   # Set base format
   output_format <- rmarkdown::pdf_document(
     latex_engine = "xelatex",
@@ -31,11 +29,9 @@ syllabus_pdf <- function(input, ...) {
                            "resources",
                            "template.tex",
                            package = "iheiddown"))
-  # Add lua filter
-  output_format$pandoc$lua_filters <- c(
-    rmarkdown::pandoc_path_arg(rmarkdown::pkg_file_lua(filters = "color-text.lua",
-                                                      package = "iheiddown")), 
-    output_format$pandoc$lua_filters)
+  # Add lua filters
+  output_format <- add_lua_filters(output_format,
+                                   c("color-text.lua", "ai-statement.lua"))
   # Render stuff
   rmarkdown::render(input,
                     output_file = paste0(code, "_Syllabus_", Sys.Date()),

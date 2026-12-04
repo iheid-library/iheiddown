@@ -25,9 +25,16 @@ affiliation:
     address:  Department of Wraith-World Studies, Eastern University of Middle Earth
 main_findings:
   - "Make **better posters** with RMarkdown + **{iheiddown}**."
-logoleft_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
-logoright_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
-logocenter_name: https&#58;//raw.githubusercontent.com/jhollway/iheiddown/main/man/figures/iheiddown.png
+# The IHEID logo with white text, for the red panel. It comes with iheiddown, and goes into the HTML file. The &#58; stops Pandoc from making the image a link. Give the path of another image to change it.
+logocenter_name: "`r sub(':', '&#58;', knitr::image_uri(system.file('logos', 'logo_IHEID_couleur_tx_blanc.png', package = 'iheiddown')), fixed = TRUE)`"
+# logoleft_name: path/to/another/logo.png
+# logoright_name: path/to/another/logo.png
+# Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
+# Write `ai-statement: false` if you used none.
+# Give the version of each tool and the month you used it.
+ai-statement:
+  tools: ["Tool name and version (Provider, Month Year)"]
+  uses: [describe each use]
 output: 
   iheiddown::iheiddown_betterport:
     self_contained: false
@@ -118,7 +125,7 @@ in the r code chunk options, Figure \@ref(fig:myprettycode)!
 par(mar=c(2,2,0,0))
 #plot boxplots
 boxplot(iris$Sepal.Width~iris$Species,
-        col = "#ed2215", 
+        col = "#E2001A", 
         border = "#800000",
         ylab = "Sepal Width (cm)",
         xlab = "Species")

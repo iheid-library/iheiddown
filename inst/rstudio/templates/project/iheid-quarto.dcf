@@ -1,0 +1,11 @@
+Binding: quarto_project
+Title: IHEID document (Quarto)
+Subtitle: A syllabus, problem set, thesis, slides or poster with Quarto
+Caption: Create a Quarto document for the Geneva Graduate Institute
+
+Parameter: template
+Widget: SelectInput
+Label: Template
+Fields: syllabus, problemset, thesis, slides, poster
+Default: syllabus
+Position: left

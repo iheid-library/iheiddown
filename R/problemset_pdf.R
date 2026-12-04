@@ -19,18 +19,16 @@
 #'     # Replace with whatever the name of this file is, e.g. "MINT001.Rmd"
 #' }
 problemset_pdf <- function(input, ...) {
-  code <- readLines(input)
-  code <- code[grepl("^code:", code)]
-  code <- strsplit(code, " ")[[1]][2]
+  code <- yaml_field(input, "code")
   rmarkdown::render(input,
                     output_file = paste0(code, "_ProblemSet_", Sys.Date()),
                     ...,
-                    output_format = rmarkdown::pdf_document(
+                    output_format = add_lua_filters(rmarkdown::pdf_document(
                       latex_engine = "xelatex",
                       template = system.file("rmarkdown",
                                              "templates",
                                              "problemset_pdf",
                                              "resources",
                                              "template.tex",
-                                             package = "iheiddown")))
+                                             package = "iheiddown"))))
 }

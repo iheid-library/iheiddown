@@ -44,7 +44,7 @@ Here are the required style attributes for css to make this poster work :)
 
 <!--
 IHEID colors:
-  #ed2215 IHEID red, used as default main color
+  #E2001A IHEID red, used as default main color
   #800000 Dark red used for links
 -->
 
@@ -115,7 +115,7 @@ font-style: italic;
 }
 
 tbody tr:nth-child(odd) {
-    background-color: $if(primary_colour)$$primary_colour$$else$#ed2215$endif$20;
+    background-color: $if(primary_colour)$$primary_colour$$else$#E2001A$endif$20;
 }
 .table>thead>tr>th, .table>tbody>tr>th, .table>tfoot>tr>th, .table>thead>tr>td, .table>tbody>tr>td, .table>tfoot>tr>td{
   border-spacing: 0;
@@ -191,7 +191,7 @@ line-height: 90%;
 border-bottom: 0;
 }
 #author {
-color: $if(author_textcol)$$author_textcol$$else$$if(primary_colour)$$primary_colour$$else$#ed2215$endif$$endif$;
+color: $if(author_textcol)$$author_textcol$$else$$if(primary_colour)$$primary_colour$$else$#E2001A$endif$$endif$;
 margin: 0;
 text-align: left;
 line-height: 65%;
@@ -242,7 +242,7 @@ margin-left: calc($if(poster_width)$$poster_width$$else$46in$endif$ * ((1 - $mai
 $else$
 margin-left: calc($if(poster_width)$$poster_width$$else$46in$endif$ * 0.25);
 $endif$
-background-color: $if(primary_colour)$$primary_colour$$else$#ed2215$endif$;
+background-color: $if(primary_colour)$$primary_colour$$else$#E2001A$endif$;
 color: $if(main_textcol)$$main_textcol$$else$#FFFFFF90$endif$;
 font-family: $if(main_fontfamily)$$main_fontfamily$$else$Special Elite$endif$;
 $if(main_image)$
@@ -251,7 +251,7 @@ background-position: center; /* Center the image */
 background-repeat: no-repeat; /* Do not repeat the image */
 background-size: cover; /* Resize the background image to cover the entire container */
 $else$
-background-image: linear-gradient($if(primary_colour)$$primary_colour$$else$#ed2215$endif$ 50%, $if(secondary_colour)$$secondary_colour$$else$#800000$endif$);
+background-image: linear-gradient($if(primary_colour)$$primary_colour$$else$#E2001A$endif$ 50%, $if(secondary_colour)$$secondary_colour$$else$#800000$endif$);
 }
 $endif$
 .main strong {
