@@ -160,11 +160,11 @@ theme_iheid <- function(base_family="sans", base_size = 11.5,
     # Other axis elements
     ret <- ret + theme(axis.text.x = element_text(size = axis_text_size,
                                                 margin = margin(t = 0),
-                                                colour = "#5c666f",
+                                                colour = iheid_palette("IHEID")[["IHEIDBlack"]],
                                                 family = "sans"))
     ret <- ret + theme(axis.text.y = element_text(size = axis_text_size,
                                                 margin = margin(r = 0),
-                                                colour = "#5c666f",
+                                                colour = iheid_palette("IHEID")[["IHEIDBlack"]],
                                                 family = "sans"))
     ret <- ret + theme(axis.title = element_text(size = axis_title_size,
                                                  family = axis_title_family))

@@ -9,3 +9,12 @@ iheid_palettes
 \description{
 Use \code{\link{iheid_palette}} to construct palettes of desired length.
 }
+\details{
+The \code{IHEID} and \code{Centres} colours come from the visual identity
+of the Institute (March 2025). \code{IHEIDRed} is the institutional red.
+\code{IHEIDBlack} and \code{IHEIDGrey} are 80\% and 50\% tints of black,
+the secondary colour for text.
+The \code{Centres} colours are for the logos of the research centres.
+\code{CIES} is the colour of the former Centre for International
+Environmental Studies, which the Hoffmann Centre (\code{HCGS}) replaced.
+}

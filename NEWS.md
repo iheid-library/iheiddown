@@ -88,7 +88,10 @@
 
 ## Graphics
 
-- Replaced the IHEID red `#E20020` with `#E2001A`, from the 2025 visual identity
+- Updated `iheid_palettes` to the 2025 visual identity
+  - Replaced the IHEID red `#E20020` with `#E2001A`
+  - Replaced the greys with the 80% and 50% tints of black, `#333333` and `#808080`
+  - Replaced the centre colours, and added `HCGS`, `CDHM` and `NORRAG`
 
 ## Tests
 
