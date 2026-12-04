@@ -17,7 +17,6 @@
 ^Meta$
 ^\.positai$
 ^\.claude$
-^inst/logos/logo_IHEID_couleur_tx_blanc\.png$
 ^data-raw$
 ^man/figures/OpenGraphImage\.png$
 ^inst/iheiddown\.png$

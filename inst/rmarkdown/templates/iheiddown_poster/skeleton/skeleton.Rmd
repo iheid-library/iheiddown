@@ -12,8 +12,9 @@ affiliation:
   - num: 2
     address: Department of Dragon Studies, Northern University of Middle Earth
 column_numbers: 3
-logoright_name: https&#58;//raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png
-logoleft_name: https&#58;//raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png
+# The IHEID logo with white text, for the red header. It comes with iheiddown. Give the path of another image to change it.
+logoleft_name: "`r system.file('logos', 'logo_IHEID_couleur_tx_blanc.png', package = 'iheiddown')`"
+# logoright_name: path/to/another/logo.png
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
 # Write `ai-statement: false` if you used none.
 # Give the version of each tool and the month you used it.

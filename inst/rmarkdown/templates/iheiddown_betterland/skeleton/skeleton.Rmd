@@ -12,9 +12,10 @@ affiliation:
     address: Department of International Ring Study, Central University of Middle Earth
 main_findings:
   - "Make **better posters** with RMarkdown + **{iheiddown}**."
-  - '![](https://raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png){.main_pic}'
-logoleft_name: '![](https://raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png){.main-img-left}'
-logoright_name: '![](https://raw.githubusercontent.com/iheid-library/iheiddown/main/man/figures/iheiddown.png){.main-img-right}'
+  - '![](<`r system.file("logos", "logo_IHEID_couleur_tx_blanc.png", package = "iheiddown")`>){.main_pic}'
+# The IHEID logo with white text, for the red panel. It comes with iheiddown. Give the path of another image to change it.
+logoleft_name: '![](<`r system.file("logos", "logo_IHEID_couleur_tx_blanc.png", package = "iheiddown")`>){.main-img-left}'
+# logoright_name: '![](path/to/another/logo.png){.main-img-right}'
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
 # Write `ai-statement: false` if you used none.
 # Give the version of each tool and the month you used it.
@@ -105,7 +106,7 @@ Maybe you want to show off some of that fancy code you spent so much time on to 
 par(mar=c(2,2,0,0))
 #plot boxplots
 boxplot(iris$Sepal.Width~iris$Species,
-        col = "#ed2215", 
+        col = "#E2001A", 
         border = "#800000",
         ylab = "Sepal Width (cm)",
         xlab = "Species")
