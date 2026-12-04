@@ -72,7 +72,7 @@
 
 ## Posters
 
-- Replaced the web logos in the poster templates with the IHEID logo that comes with the package
+- Replaced the web logos in the poster templates with the IHEID logo that comes with the package, inside the HTML file
 - Replaced the poster red `#ed2215` with `#E2001A`
 
 ## Bibliography

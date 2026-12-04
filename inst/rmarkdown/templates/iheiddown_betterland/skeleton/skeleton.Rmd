@@ -12,9 +12,9 @@ affiliation:
     address: Department of International Ring Study, Central University of Middle Earth
 main_findings:
   - "Make **better posters** with RMarkdown + **{iheiddown}**."
-  - '![](<`r system.file("logos", "logo_IHEID_couleur_tx_blanc.png", package = "iheiddown")`>){.main_pic}'
-# The IHEID logo with white text, for the red panel. It comes with iheiddown. Give the path of another image to change it.
-logoleft_name: '![](<`r system.file("logos", "logo_IHEID_couleur_tx_blanc.png", package = "iheiddown")`>){.main-img-left}'
+  - '![](<`r knitr::image_uri(system.file("logos", "logo_IHEID_couleur_tx_blanc.png", package = "iheiddown"))`>){.main_pic}'
+# The IHEID logo with white text, for the red panel. It comes with iheiddown, and goes into the HTML file. Give the path of another image to change it.
+logoleft_name: '![](<`r knitr::image_uri(system.file("logos", "logo_IHEID_couleur_tx_blanc.png", package = "iheiddown"))`>){.main-img-left}'
 # logoright_name: '![](path/to/another/logo.png){.main-img-right}'
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
 # Write `ai-statement: false` if you used none.

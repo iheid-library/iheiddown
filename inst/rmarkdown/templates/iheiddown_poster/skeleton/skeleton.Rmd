@@ -12,8 +12,8 @@ affiliation:
   - num: 2
     address: Department of Dragon Studies, Northern University of Middle Earth
 column_numbers: 3
-# The IHEID logo with white text, for the red header. It comes with iheiddown. Give the path of another image to change it.
-logoleft_name: "`r system.file('logos', 'logo_IHEID_couleur_tx_blanc.png', package = 'iheiddown')`"
+# The IHEID logo with white text, for the red header. It comes with iheiddown, and goes into the HTML file. The &#58; stops Pandoc from making the image a link. Give the path of another image to change it.
+logoleft_name: "`r sub(':', '&#58;', knitr::image_uri(system.file('logos', 'logo_IHEID_couleur_tx_blanc.png', package = 'iheiddown')), fixed = TRUE)`"
 # logoright_name: path/to/another/logo.png
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
 # Write `ai-statement: false` if you used none.

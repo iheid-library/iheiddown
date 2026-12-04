@@ -25,8 +25,8 @@ affiliation:
     address:  Department of Wraith-World Studies, Eastern University of Middle Earth
 main_findings:
   - "Make **better posters** with RMarkdown + **{iheiddown}**."
-# The IHEID logo with white text, for the red panel. It comes with iheiddown. Give the path of another image to change it.
-logocenter_name: "`r system.file('logos', 'logo_IHEID_couleur_tx_blanc.png', package = 'iheiddown')`"
+# The IHEID logo with white text, for the red panel. It comes with iheiddown, and goes into the HTML file. The &#58; stops Pandoc from making the image a link. Give the path of another image to change it.
+logocenter_name: "`r sub(':', '&#58;', knitr::image_uri(system.file('logos', 'logo_IHEID_couleur_tx_blanc.png', package = 'iheiddown')), fixed = TRUE)`"
 # logoleft_name: path/to/another/logo.png
 # logoright_name: path/to/another/logo.png
 # Say whether and how you used generative AI tools (see ?iheiddown::ai_statement).
